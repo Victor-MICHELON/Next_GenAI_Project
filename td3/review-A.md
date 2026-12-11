@@ -1,6 +1,6 @@
-# TD 3 — Cross-review by pair A of the decision of pair B
+﻿# TD 3 — Cross-review by pair A of the decision of pair B
 
-- **Reviewers**: pair A, Oscar Dujardin <!-- + the other member of pair A -->.
+- **Reviewers**: pair A, Oscar Dujardin, Cyprien Avenel.
 - **Reviewed**: [decision.md](decision.md), [decision-table.csv](decision-table.csv), at commit 06a2593 (pair B, 14:42).
 - **Method**: recomputed by hand and with an independent script, from `td1/traces-td1.csv` and the prices of
   [day-prices.csv](day-prices.csv), without using `decision.py`.
