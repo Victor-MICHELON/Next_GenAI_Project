@@ -1,6 +1,6 @@
 # TD 3, step 4: review of pair A by pair C
 
-**Reviewed by:** pair C, `<first name 1>` and `<first name 2>` (to complete). Assisted by Claude Code, on 2026-12-11.
+**Reviewed by:** pair C, Héloïse & Victor. Assisted by Claude Code, on 2026-12-11.
 **What we reviewed:** pair A's [configuration-table.csv](configuration-table.csv), built by [build_table.py](build_table.py) (commit `cfc1c72`).
 **Commit before the review:** `9b035e5` (pair C analysis, first version). **Commit after the review:** the commit that adds this file.
 
