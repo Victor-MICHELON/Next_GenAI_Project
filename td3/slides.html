@@ -160,15 +160,15 @@
           <li>Lines 2 and 6 are cheaper, but they have <b>no check</b>, and their 0 of 20 is not a guarantee.</li>
           <li>On the age families the models were <b>wrong together</b> (C09, C10).</li>
           <li>Line 4 showed the customer <b>0 instead of 487980</b>. Its errors and abstentions part alone is 3.50 USD, more than the 2.50 USD of 6b.</li>
-          <li>The cost is human, not tokens: about 2.50 USD of reference work against about 0.0005 USD of calls.</li>
+          <li>The cost is human, not tokens: 2.50 USD of reference work per question, against a known subtotal of 0.00052 USD of calls (26 of 40 calls costed; Cohere and Dots have no price).</li>
         </ul>
       </div>
       <div class="box">
         <h2>Tipping point, uncertainty (pair C)</h2>
         <ul>
-          <li><b>6 vs 6b</b>: 0 of 20 wrong on both sides, so the 50 USD per error cannot decide. Moving number: true error rate r of line 6.<br>0.00025083 + r × 50 = 0.00051607 + 10/20 × 5 → <b>r* = 5.0 %, i.e. 1 wrong answer in 20</b>. Below it, no check is cheaper; above it, 6b is cheaper.</li>
+          <li><b>6 vs 6b</b>: 0 of 20 wrong on both sides, so the 50 USD per error cannot decide. Moving number: true error rate r of line 6.<br>0.00025083 + r × 50 = 0.00051607 + 10/20 × 5 → <b>r* ≥ 5.0 %, i.e. 1 wrong answer in 20</b> (lower bound: Cohere and Dots unpriced). Below it, no check is cheaper; above it, 6b is cheaper.</li>
           <li><b>95 % interval</b> of line 6's 0 of 20: <b>0 % to 16.1 %</b>. It contains 5.0 %, so 20 questions cannot settle the question.</li>
-          <li><b>At the upper bound</b>: line 6 = 0.00025 + 0.161 × 50 = <b>8.06 USD/q</b> vs 6b ≥ <b>2.50 USD/q</b>, so <b>6b holds</b>. It still holds while a reference costs &lt; 16.1 USD.</li>
+          <li><b>At the upper bound</b>: line 6 = 0.00025 + 0.1611 × 50 = <b>8.06 USD/q</b> vs 6b ≥ <b>2.50 USD/q</b>, so <b>6b holds</b>. It still holds while a reference costs &lt; 16.1 USD.</li>
           <li><b>4 vs 6b</b>, moving number E: 0.00145 + E/20 + 1.00 = 0.00052 + 2.50 → <b>E* ≈ 30 USD</b>. Our 50 USD sits on the 6b side.</li>
         </ul>
       </div>
