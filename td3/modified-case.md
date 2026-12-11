@@ -19,13 +19,13 @@ python td3/build_table.py --withdrawn openai/gpt-oss-120b
 | 1. gpt-oss-20b alone | 20 | 0 | 18 / 2 / 0 | 0.00019753 | 20/20 |
 | 2. gpt-oss-120b alone | 20 | 20 | 0 / 0 / 20 | 0.00000000 | N/A (no call returned an answer) |
 | 3. day model alone | 20 | 0 | 18 / 2 / 0 | N/A | 0/20 |
-| 4. 2-of-3 quorum of TD 2 | 60 | 20 | 10 / 1 / 9 | N/A (known subtotal 0.02111840 USD) | 20/40 |
-| 5. 2-of-3 quorum of the day | 60 | 20 | 16 / 0 / 4 | N/A (known subtotal 0.00395066 USD) | 20/40 |
+| 4. 2-of-3 quorum of TD 2 | 60 | 20 | 10 / 1 / 9 | N/A (known subtotal 0.00105592 per question; 0.02111840 USD for the 20 questions) | 20/40 |
+| 5. 2-of-3 quorum of the day | 60 | 20 | 16 / 0 / 4 | N/A (known subtotal 0.00019753 per question; 0.00395066 USD for the 20 questions) | 20/40 |
 | 6. our TD 2 routing rule | 20 | 4 | 16 / 0 / 4 | 0.00014831 | 16/16 |
 
 ## 2. The new decision
 
-Proposal of pair A, to be validated by pair B. Same use case as [decision.md](decision.md): a revenue figure
+Decision of pair B (Jean-Baptiste Pasteau, Bertrand Maigre), recomputed from a first draft of pair A. Same use case as [decision.md](decision.md): a revenue figure
 displayed to the customer, cost of an error E = 50 USD, cost of an abstention or of a question sent to the
 reference A = 5 USD.
 
@@ -36,6 +36,7 @@ Total cost per question = cost of the calls per question + (wrong / 20) × E + (
 | 1. gpt-oss-20b alone | 0.00019753 | 2 of 20 | 0 of 20 | **5.00019753** |
 | 2. gpt-oss-120b alone | 0 (20 refused calls) | 0 of 20 | 20 of 20 | **5.00** |
 | 6. our routing rule, no check | 0.00014831 | 0 of 20 | 4 of 20 | **1.00014831** |
+| 4. 2-of-3 quorum of TD 2 | N/A (known subtotal 0.00105592, 20 refused calls) | 1 of 20 (C09: the wrong consensus 0 of Cohere and Qwen is still there) | 9 of 20 | **N/A** (2.50 + 2.25 = 4.75 + calls N/A) |
 | 5. 2-of-3 quorum of the day | N/A (known subtotal 0.00019753) | 0 of 20 | 4 of 20 | **N/A** (1.00 + calls N/A) |
 | 6b. routing rule + customer check | N/A (known subtotal 0.00041355, 4 refused calls) | 0 of 20 | 10 of 20 to the reference | **N/A** (2.50 + calls N/A) |
 
@@ -64,3 +65,5 @@ and reference part stays 2.50 USD per question; the known subtotal of the calls 
 (2.50 − 2.50 for errors and references; −0.00010 USD on the known calls). Without the check of line 6b, the cost
 would be visible: line 6 goes from 0.00025083 to 1.00014831 USD per question, **+1.00 USD**, because the 4 age
 questions would need a person.
+
+**Limit of our rule.** Our rule says "wait for the refill, then abstain" when gpt-oss-120b is unavailable. A withdrawal with HTTP 404 is not a quota limit, so waiting brings nothing: on a 404, the question should go straight to the reference.
