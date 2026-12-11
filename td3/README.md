@@ -21,6 +21,7 @@ The quorum lines reuse our TD 2 vote, `Orchestrateur.vote_k_sur_n` in `td1/skele
 | `build_table.py` | Computes both tables from `td1/traces-td1.csv`, `td3/traces-day-model.csv`, `td3/day-prices.csv` and `td1/reference-td1.csv` |
 | `configuration-table.csv` | Step 1: six configurations on the data of the day |
 | `modified-case-table.csv` | Step 5: the same six lines with gpt-oss-120b withdrawn |
+| `evidence/groq-free-plan-oscar-2026-12-11.png` | Groq Free plan of member D (Qwen calls): real spend 0 on those calls. The 120b (member A) and 20b (member B) accounts still need theirs: add one line per proof in `GROQ_FREE_PLAN_PROOF` of `build_table.py` |
 | `decision.md` | Step 2: use case, cost of an error and of an abstention, recommended configuration and its check |
 | `analysis.md` | Step 3: tipping point, 95 % interval, limits |
 | slides | Step 2: the three slides |
