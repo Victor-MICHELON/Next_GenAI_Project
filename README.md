@@ -147,6 +147,7 @@ Depuis la racine du dépôt, sans réseau ni clé :
 ```bash
 python td3/build_table.py                                   # tableau des 6 configurations, prix du jour
 python td3/build_table.py --withdrawn openai/gpt-oss-120b   # cas modifié du jour : 120b retiré
+python td3/demo_chain.py --pause 2                          # démonstration (rejeu) : un appel, le SQL, le bac à sable, le verdict, le vote
 ```
 
 Le détail (fichiers, calcul d'un appel à la main, règles de coût) est dans [td3/README.md](td3/README.md).
