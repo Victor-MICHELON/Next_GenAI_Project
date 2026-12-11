@@ -2,7 +2,7 @@
 
 **Reviewed by:** pair C, `<first name 1>` and `<first name 2>` (to complete). Assisted by Claude Code, on 2026-12-11.
 **What we reviewed:** pair A's [configuration-table.csv](configuration-table.csv), built by [build_table.py](build_table.py) (commit `cfc1c72`).
-**Commit before the review:** `48688e4` (pair C analysis). **Commit after the review:** the commit that adds this file.
+**Commit before the review:** `9b035e5` (pair C analysis, first version). **Commit after the review:** the commit that adds this file.
 
 ## What we recomputed
 
@@ -34,5 +34,6 @@ We also recomputed the totals of lines 1 and 2 from the traces: 12,814 / 4,923 t
 
 ## What we fixed
 
-- In [analysis.md](analysis.md), line 6 is now shown as a **lower bound** ("≥ 0.00025083, first model only"), and limit 7 says so. The decision of section 2 does not rely on line 6 being the cheapest line.
+- Pair B made the same point independently. [decision-table.csv](decision-table.csv) adds a line **6b, "routing rule + customer check"**, which counts the quorum members and the 10 questions sent to the reference. Its total is ≥ 2.50051607 USD per question instead of 0.00025083.
+- In [analysis.md](analysis.md), we now compare line 6, the routing rule without a check, with 6b in tipping point 1. Line 6 is the cheapest line only when it has no check, and the analysis says so explicitly.
 - We did not change pair A's CSV or script: that is pair A's work. **Proposal for pair A:** add "lower bound: first model only" to the `limitations` field of line 6, or add a line 6b, "routing rule, customer column", that costs the quorum members of the period and products families.

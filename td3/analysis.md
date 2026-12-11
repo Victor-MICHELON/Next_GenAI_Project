@@ -1,78 +1,100 @@
 # TD 3, step 3: tipping point, uncertainty, limits (pair C)
 
-Inputs: [configuration-table.csv](configuration-table.csv) from pair A (day prices of 2026-12-02, [day-prices.csv](day-prices.csv)).
-To recompute every figure below, run `python3 td3/analysis.py` from the root of the repository. It uses the standard library only.
+**Inputs:**
+- the counts and costs of [decision-table.csv](decision-table.csv) (pair B);
+- the call costs of [configuration-table.csv](configuration-table.csv) (pair A), at the day prices of 2026-12-02 ([day-prices.csv](day-prices.csv));
+- the use case of [decision.md](decision.md) (pair B): a revenue figure shown as is to the customer. **One error costs 50 USD. One abstention, or one question sent to the reference, costs 5 USD.**
 
-**Use case used here:** a revenue figure shown to a customer. One wrong answer costs **200 USD**: the customer loses trust and may open a dispute. These are the Lecture 3 values for this use case. When a question gets no answer, we fall back to the reference: a validated SQL query and a Python recomputation on the CSVs, the method of `td1/compute_references.py`. We count this fallback at **2 USD** per question.
-> If pair B's `decision.md` uses other values, rerun `python3 td3/analysis.py --error-cost <E> --abstention-cost <A>` and update the figures below.
+**Recompute:** from the root of the repository, run `python3 td3/analysis.py`. It uses the standard library only. To try other costs, run `python3 td3/analysis.py --error-cost E --abstention-cost A`.
 
-Formula (statement, step 2):
-`total cost per question = cost of the calls per question + (wrong / 20) x cost of an error + (no answer / 20) x cost of an abstention`
+**Formula (statement, step 2):**
+`total per question = calls per question + (wrong / 20) x 50 + ((no answer + sent to reference) / 20) x 5`
 
-| Line | Calls per question (USD, API equivalent) | Wrong | No answer | Total cost per question (USD) | 95 % interval of the wrong-answer rate |
+| Line | Wrong | No answer + sent to reference | Calls per question (USD) | Total per question (USD) | 95 % interval of the wrong-answer rate |
 |---|---|---|---|---|---|
-| 1. gpt-oss-20b alone | 0.00019753 | 2 of 20 | 0 of 20 | 20.00019753 | 2.8 % to 30.1 % |
-| 2. gpt-oss-120b alone | 0.00039450 | 0 of 20 | 0 of 20 | 0.00039450 | 0 % to 16.1 % |
-| 3. day model alone | N/A (no paid route) | 2 of 20 | 0 of 20 | ≥ 20 + calls N/A | 2.8 % to 30.1 % |
-| 4. 2-of-3 quorum TD 2 | N/A (Cohere not priced, coverage 40/60) | 1 of 20 | 4 of 20 | ≥ 10.40145042 | 0.9 % to 23.6 % |
-| 5. 2-of-3 quorum of the day | N/A (day model not priced, coverage 40/60) | 0 of 20 | 0 of 20 | ≥ 0.00059204 | 0 % to 16.1 % |
-| 6. TD 2 routing rule | 0.00025083 (first model only) | 0 of 20 | 0 of 20 | ≥ 0.00025083 | 0 % to 16.1 % |
+| 1. gpt-oss-20b alone | 2 of 20 | 0 of 20 | 0.00019753 | 5.00019753 | 2.8 % to 30.1 % |
+| 2. gpt-oss-120b alone | 0 of 20 | 0 of 20 | 0.00039450 | 0.00039450 | 0 % to 16.1 % |
+| 3. day model alone (replay) | 2 of 20 | 0 of 20 | N/A | 5.00 + calls N/A | 2.8 % to 30.1 % |
+| 4. 2-of-3 quorum of TD 2 | 1 of 20 | 4 of 20 | N/A (known 0.00145042) | ≥ 3.50145042 | 0.9 % to 23.6 % |
+| 5. 2-of-3 quorum of the day | 0 of 20 | 0 of 20 | N/A (known 0.00059204) | ≥ 0.00059204 | 0 % to 16.1 % |
+| 6. routing rule, no check | 0 of 20 | 0 of 20 | 0.00025083 | 0.00025083 | 0 % to 16.1 % |
+| **6b. routing rule + customer check (recommended by B)** | 0 of 20 | 10 of 20 | N/A (known 0.00051607) | **≥ 2.50051607** | 0 % to 16.1 % |
 
-"≥" marks a lower bound. On lines 4 and 5, only the known subtotal is counted (0.02900849 / 20 and 0.01184075 / 20). The other members cost N/A, which is not 0. On line 6, the table costs only the first model; the checks of the rule are not costed (see [review-C.md](review-C.md)).
+"≥" marks a lower bound. Only the known subtotal is counted. Cohere, Dots and the day model have no price for the same model, so their calls cost N/A, which is not 0.
 
-## 1. Tipping point
+## 1. Tipping points
 
-### Tipping point 1: gpt-oss-20b alone (line 1) against gpt-oss-120b alone (line 2), on the cost of an error E
+### Why the cost of an error cannot separate line 6 from line 6b
 
-Both lines are fully costed (coverage 20/20) and neither has an abstention. They differ only in their call cost and their number of wrong answers. We set the two total costs equal:
+The question here is whether the check of 6b is worth its price.
 
-`0.00019753 + 2/20 x E = 0.00039450 + 0/20 x E`
-`2/20 x E = 0.00039450 - 0.00019753 = 0.00019697`
-**E\* = 0.00019697 x 10 = 0.0019697 USD, about 0.002 USD per error.**
+- **Line 6** sends the first model's answer with no check.
+- **Line 6b** checks it first: a quorum on period and products, the reference on the other families.
 
-- If an error costs **less than 0.002 USD**, gpt-oss-20b alone is cheaper.
-- If an error costs **more than 0.002 USD**, gpt-oss-120b alone is cheaper.
-- Our use case costs **200 USD** per error, about 100,000 times the tipping point, so it sits far on the gpt-oss-120b side. No realistic use case falls below 0.002 USD per error: even an internal dashboard costs more than that, because someone has to correct the wrong figure.
+Both lines have **0 of 20 wrong**. In both total costs the 50 USD per error is multiplied by 0, so changing it cannot change which line is cheaper. We therefore move another number: **r, the true wrong-answer rate of line 6.** We assume that the check of 6b catches these errors:
+- on the 10 questions sent to the reference, the figure shown is the deterministic recomputation;
+- on the 10 questions under a quorum, a disagreement goes to the reference.
 
-### Why the cost of an error cannot separate 120b alone (line 2), the day quorum (line 5) and the routing rule (line 6)
+### Tipping point 1, the main one: line 6 against line 6b, moving number r
 
-All three lines have 0 of 20 wrong and 0 of 20 with no answer. The cost of an error is multiplied by 0 on each side, so it cannot change the decision. On the table, the cheapest line wins. That is line 6 (0.00025083), but it costs the first model only. Line 2 (0.00039450) comes next. Line 5 costs at least 0.00059204.
+`0.00025083 + r x 50 = 0.00051607 + 10/20 x 5`
+`r x 50 = 2.50051607 - 0.00025083 = 2.50026524`
+**r\* = 2.50026524 / 50 = 5.0 % (5.0005 %), which is 1 wrong answer out of 20.**
 
-So we change the moving number. The question that matters for a customer figure is not 20b against 120b. It is whether to send the answer of one model, or to check every answer against the reference first.
+- If line 6 gets **fewer than 1 answer in 20 wrong** (r < 5.0 %), line 6 with no check is cheaper.
+- If line 6 gets **more than 1 in 20 wrong** (r > 5.0 %), line 6b with its check is cheaper.
+- On the bench we observed 0 of 20 wrong, which puts line 6 on the "no check" side. Section 2 shows that this observation is too weak to settle the matter.
+- This value is a lower bound: the calls of Cohere and Dots in 6b are N/A and not counted. With them, 6b costs a little more, so r\* is a little higher. In practice they count for nothing next to 2.50 USD.
 
-### Tipping point 2: gpt-oss-120b alone against gpt-oss-120b + a reference check on every answer, on the true error rate r
+### Tipping point 2: line 4, the TD 2 quorum, against line 6b, moving number E, the cost of an error
 
-The check costs the same as an abstention, 2 USD per question. It catches the error, so a checked answer has no error cost.
+`0.00145042 + 1/20 x E + 4/20 x 5 = 0.00051607 + 10/20 x 5`
+`0.05 x E = 2.50051607 - 1.00145042 = 1.49906565`
+**E\* = 29.98 USD, about 30 USD per error.**
 
-`0.00039450 + r x 200 = 0.00039450 + 2`
-**r\* = 2 / 200 = 1 %.**
+- If an error costs **less than about 30 USD**, the quorum of TD 2 is cheaper.
+- If an error costs **more than about 30 USD**, line 6b is cheaper.
+- Our use case puts it at **50 USD**, so it sits on the **6b side**.
+- This is computed on known subtotals. Cohere is unpriced on both sides and Dots on the 6b side.
 
-- If the true error rate of gpt-oss-120b on this kind of question is **below 1 %**, sending the answer unchecked is cheaper.
-- If it is **above 1 %**, checking every answer against the reference is cheaper.
+### Tipping point 3, for reference: line 1 (20b alone) against line 2 (120b alone), moving number E
 
-On our bench we observed 0 of 20. The next section shows that 20 questions cannot tell whether the true rate is above or below 1 %.
+`2/20 x E = 0.00039450 - 0.00019753`, so **E\* = 0.0019697 USD**.
+
+Above 0.002 USD per error, 120b alone is cheaper than 20b alone. At 50 USD per error, the cost of the calls never decides the choice of the first model.
 
 ## 2. Uncertainty: 95 % interval of the frequency the decision uses
 
-The decision uses the wrong-answer rate of the recommended configuration. That configuration is gpt-oss-120b, alone or as the first model of the rule: **0 of 20 wrong**.
-Wilson interval, with p = 0 / 20, n = 20 and z = 1.96:
+The decision for 6b rests on one frequency: **0 of 20 wrong for line 6**, that is, the first model of the rule with no check.
+
+Wilson interval, with p = 0 / 20, n = 20, z = 1.96:
 `centre = (0 + 1.96² / 40) / (1 + 1.96² / 20) = 0.09604 / 1.19208 = 0.0806`
-`half-width = 1.96 x sqrt(0 + 1.96² / 1600) / 1.19208 = 1.96 x 0.049 / 1.19208 = 0.0806`
-**Interval: 0 % to 16.1 %.** The quick rule gives about 3 / 20 = 15 %, which agrees.
+`half-width = 1.96 x sqrt(0 + 1.96² / 1600) / 1.19208 = 0.09604 / 1.19208 = 0.0806`
+**The interval runs from 0 % to 16.1 %.** As a check, the quick rule gives about 3 / 20 = 15 %.
 
-For gpt-oss-20b, with **2 of 20** wrong, the interval is **2.8 % to 30.1 %**. It overlaps the interval of gpt-oss-120b. So 20 questions do not establish that 120b is the more accurate model. Tipping point 1 holds on this bench only.
+**The interval contains the tipping point** r\* = 5.0 %. So 20 questions cannot tell whether line 6 is above or below 1 wrong answer in 20.
 
-**Reading the decision again at the upper bound.**
-- Tipping point 1: at 16.1 %, gpt-oss-120b alone costs 0.00039450 + 0.161 x 200 = **32.2 USD per question**. In the worst case for 20b, its rate stays at 2.8 %, which gives 0.00019753 + 0.028 x 200 = 5.6 USD. Between the two bounds the order can reverse, so "120b rather than 20b" holds on the observed frequencies, not on the intervals.
-- Tipping point 2: the upper bound, 16.1 %, is 16 times the tipping rate of 1 %. At that rate, sending the answer unchecked costs **32.2 USD** in expected errors per question, against **2 USD** for the check. The tipping rate of 1 % lies inside the interval [0 %, 16.1 %]. **So the recommendation "gpt-oss-120b alone, unchecked" does not hold for a figure shown to a customer.** The data are compatible with a true rate above 1 %, and above 1 % the check is cheaper.
-- **Conclusion:** for this use case, keep gpt-oss-120b as the first model (or the routing rule) and add a check before the figure is sent: the reference, or a quorum whose abstention falls back to the reference. That is the control our TD 2 rule sets for the "Customer" column. The calls are not what decides: 0.0004 USD per question against 2 to 32 USD in expected error costs.
+**The decision checked again at the upper bound, r = 16.1 %:**
+- Line 6: 0.00025083 + 0.161 x 50 = **8.06 USD per question.**
+- Line 6b: ≥ **2.50 USD per question.**
+- **The recommendation of 6b holds.** At the upper bound, the check costs about 3 times less than the errors it avoids.
+- How robust this is to the reference cost: at the upper bound, 6b stays cheaper as long as one reference recomputation costs less than **16.1 USD** (0.161 x 50 / (10/20)). Pair B estimated 5 USD, so the decision still holds if new questions make the reference about 3 times more expensive.
+
+**At the observed value, r = 0 of 20,** line 6 is the cheaper line: 0.00025 USD against 2.50 USD. The decision for 6b therefore does not come from the observed frequency. It comes from the uncertainty around it, and from the errors the models made together in TD 1 on the families that 6b sends to the reference (C09, C10).
+
+**For tipping point 2, the frequency used is line 4's 1 of 20 wrong:** its interval runs from **0.9 % to 23.6 %**.
+- At the upper bound, line 4 costs 0.236 x 50 + 1.00 = **12.8 USD per question**, so 6b wins clearly.
+- At the lower bound, line 4 costs 0.0089 x 50 + 1.00 = **1.44 USD per question**, which is less than 6b's 2.50 USD.
+- Line 4 and 6b break even when line 4's error rate reaches (2.50 - 1.00) / 50 = **3.0 %**, which is inside the interval. So 20 questions do not prove that 6b beats line 4.
+- What tips the choice is not a rate but a mechanism seen in the traces: a **wrong consensus** (C09, where cohere and qwen agree on 0) goes through the vote. The reference of 6b does not have this failure mode.
 
 ## 3. Limits
 
-1. **The 20 questions are neither independent nor drawn from real traffic.** They were written for one exercise on one database (`td1/`). They come in families (period, age at a date, products, combined), and several questions share the same SQL pattern. A failure on one pattern repeats. The real n is therefore smaller than 20, and the Wilson interval, which assumes independent questions, is too narrow.
-2. **Reference values exist only on this test bench.** `td1/reference-td1.csv` covers C01 to C20 only. For a new customer question, nobody has written or validated the reference query. The check that tipping point 2 costs at 2 USD also needs human work, and that price is an assumption, not a measurement.
-3. **The day-model lines are replayed** (`nature = replay`, [traces-day-model.csv](traces-day-model.csv)). They are not calls made today. The day model has no paid route for the exact same model, so the cost of lines 3 and 5 is N/A and the "≥" totals are lower bounds.
-4. **20 questions give no general error rate, no lasting ranking of the models, and no error bound guaranteed by a quorum.** A 0 of 20 means "at most about 16 % at 95 %", not "0 %". In the modified case (see [modified-case-table.csv](modified-case-table.csv)), the day quorum drops to 16 right and 4 abstentions once gpt-oss-120b is withdrawn. That shows how fragile it is.
-5. **Each call was run once** (`attempts` = 1, TD 1 run of 2026-10-21); the model versions served by the providers are not under our control, and another run may give other answers.
-6. **The costs of the use case (200 USD per error and 2 USD per abstention) come from the lecture example**, not from a measurement of our own case. Every conclusion in sections 1 and 2 depends on them. That is why the script takes them as parameters.
-7. **The routing line (6) costs the first model only.** The quorum or reference checks of the rule are not included, so its total is a lower bound (see [review-C.md](review-C.md)).
+1. **The 20 questions are neither independent nor drawn from real traffic.** They were written for the exercise, on a single database (`td1/`), and they come in families that share the same SQL pattern (period, age, products, combined). One error on a pattern repeats. The effective sample is therefore smaller than 20, and the Wilson interval, which assumes independent questions, is too narrow.
+2. **Reference values exist only on this test bench.** `td1/reference-td1.csv` covers C01 to C20. For a new customer question, nobody has written or validated the query, and 5 USD per reference is an assumption, not a measurement. Section 2 shows that the decision tolerates a cost of up to 16.1 USD per reference.
+3. **The day-model lines are replays** (`nature = replay`, [traces-day-model.csv](traces-day-model.csv)), not calls made today. That model has no paid endpoint, so lines 3 and 5 cost N/A.
+4. **20 questions give no general error rate, no lasting ranking of the models, and no error bound guaranteed by a quorum.** Observing 0 of 20 wrong means "at most about 16 % at 95 %", not "0 %". In the modified case ([modified-case-table.csv](modified-case-table.csv), gpt-oss-120b withdrawn), the quorum of the day drops to 16 right and 4 abstentions.
+5. **The error and abstention costs (50 USD and 5 USD) are assumptions of the use case** set by pair B, not measurements. The tipping points move with them: r\* = (10/20 x A) / E. To recompute them, use `--error-cost` and `--abstention-cost`.
+6. **Tipping point 1 assumes that the check of 6b catches every error of line 6.** On the 10 questions under a quorum, a wrong consensus remains possible: two models agreeing on a wrong value, as on C09 in line 4. 6b is not error-free. It is only error-free on these 20 questions.
+7. **The totals of lines 4, 5 and 6b are lower bounds** (Cohere, Dots and the day model are unpriced), and so are the tipping points derived from them.
+8. **Each call was run once** (`attempts` = 1, TD 1 run of 2026-10-21). The providers decide which version of each model they serve, and a second run may give other answers.
