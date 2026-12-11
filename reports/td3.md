@@ -1,4 +1,4 @@
-# TD 3 - Cost, choice of configuration, presentation
+﻿# TD 3 - Cost, choice of configuration, presentation
 
 Report of the sub-group, session of 11 December 2026.
 
@@ -60,6 +60,8 @@ The two quorums are N/A (40 of 60 calls costed), and so is the day model alone (
 | Pair A | Pair B's decision | [review-A.md](../td3/review-A.md) | `06a2593` | Same figures on lines 1, 2 and 6b. Nothing to fix. Real spend of the Qwen calls is now 0, with the proof [groq-free-plan-oscar-2026-12-11.png](../td3/evidence/groq-free-plan-oscar-2026-12-11.png). |
 | Pair B | Pair C's tipping point | [review-B.md](../td3/review-B.md), [review-B-recheck.py](../td3/review-B-recheck.py) | `d5ee5fe` | Every tipping point and interval matches. There are two rounding slips (the written "0.161 x 50" gives 8.05, not 8.06; the lower bound of line 4 is 1.45, not 1.44) and two wording points (one "x of 20" read as a general rate, and r\* not marked as a lower bound). On this branch we fixed the two slide items: the formula now reads 0.1611 × 50, and r\* is written ≥ 5.0 %. The `analysis.md` fixes are left to pair C. |
 | Pair C | Pair A's configuration table | [review-C.md](../td3/review-C.md) | `cfc1c72` | Lines 1, 2 and 6 are right. But line 6 costs only the first model, not the check the rule applies to a customer figure. Pair B had already added line 6b, which costs that check. |
+
+Fresh-clone check (Cyprien Avenel, 11/12): build_table.py, decision.py, analysis.py and check_slide3_sources.py run from a fresh clone; check_slide3_sources prints ALL OK.
 
 Hashes on `main`:
 
