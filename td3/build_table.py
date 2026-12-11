@@ -252,7 +252,7 @@ def limitations(config, models, prices, withdrawn):
     if DAY in models:
         notes.append("day model lines are replayed (nature replay), not calls of the day")
     if config["kind"] == "routing":
-        notes.append("one call per question to the first model of the rule; the checks of the rule are not costed here")
+        notes.append("lower bound: one call per question to the first model of the rule only; the checks of the rule for a customer figure (quorum or reference) are costed by pair B in line 6b of td3/decision-table.csv")
     if withdrawn & set(models):
         notes.append("modified case: " + ", ".join(sorted(withdrawn)) + " withdrawn, every call refused (HTTP 404), cost 0")
     return "; ".join(notes)
