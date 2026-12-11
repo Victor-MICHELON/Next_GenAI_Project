@@ -9,6 +9,7 @@ Report: [../reports/td3.md](../reports/td3.md).
 python td3/build_table.py                                   # -> td3/configuration-table.csv
 python td3/build_table.py --withdrawn openai/gpt-oss-120b   # -> td3/modified-case-table.csv (modified case)
 python td3/check_slide3_sources.py                          # checks each figure of slide 3 against td3/slide3-sources.md
+python td3/demo_chain.py --pause 2                          # demonstration (replay): one call, SQL, sandbox, verdict, vote
 ```
 
 Python 3.10 or later, standard library only. On Linux and macOS, use `python3`.
@@ -30,6 +31,7 @@ The quorum lines reuse our TD 2 vote, `Orchestrateur.vote_k_sur_n` in `td1/skele
 | `review-A.md`, `review-B.md`, `review-C.md` | Step 4: cross-review of each pair |
 | `modified-case.md` | Step 5: new table, new decision, difference explained |
 | `slide3-sources.md`, `check_slide3_sources.py` | Step 6: each figure of the third slide and its evidence, and the script that checks it |
+| `demo_chain.py`, `demo-video.mp4` | Demonstration of the chain on C09 for the video: replay of the stored real calls, returned SQL, sandbox result, verdict, then the 2-of-3 vote (wrong consensus) |
 | `methode-cout-en`, `portefeuille-modeles-en` | Kit documents (cost method, portfolio) |
 
 ## One call computed by hand

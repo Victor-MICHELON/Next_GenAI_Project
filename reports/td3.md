@@ -1,4 +1,4 @@
-﻿# TD 3 - Cost, choice of configuration, presentation
+# TD 3 - Cost, choice of configuration, presentation
 
 Report of the sub-group, session of 11 December 2026.
 
@@ -28,7 +28,7 @@ Then, step by step:
 - gpt-oss-120b alone: 0.00039450 USD;
 - our TD 2 routing rule (first model only): 0.00025083 USD.
 
-The two quorums are N/A (40 of 60 calls costed), and so is the day model alone (0 of 20). Real spend is N/A on the Groq lines: `cost_native` is empty and there is no dated proof of the Free plan for those accounts. The full calculation of one cost (line 6, 20 trace cells) is in [slide3-sources.md](../td3/slide3-sources.md).
+The two quorums are N/A (40 of 60 calls costed), and so is the day model alone (0 of 20). Real spend is N/A on every line that calls gpt-oss-120b or gpt-oss-20b (lines 1, 2, 4, 5 and 6): `cost_native` is empty and there is no dated proof of the Free plan of those accounts. It is 0 for the day model (OpenRouter `:free` routes, line 3) and for the Qwen calls (Free plan, [dated proof](../td3/evidence/groq-free-plan-oscar-2026-12-11.png)). The full calculation of one cost (line 6, 20 trace cells) is in [slide3-sources.md](../td3/slide3-sources.md).
 
 **Decision**, [decision.md](../td3/decision.md) and [decision-table.csv](../td3/decision-table.csv) (`python td3/decision.py`):
 
@@ -53,12 +53,18 @@ The two quorums are N/A (40 of 60 calls costed), and so is the day model alone (
 - **The recommendation stays 6b.** It already sent the 4 age-at-a-date questions to the reference, so its total stays N/A = 2.50 USD + calls (known subtotal 0.00041355 USD per question).
 - The withdrawal costs about 0 USD per question on the parts we can measure (-0.00010 USD on the known calls).
 
+**Demonstration of the chain**, [demo_chain.py](../td3/demo_chain.py) (`python td3/demo_chain.py`) and the video [demo-video.mp4](../td3/demo-video.mp4). It is a **replay** of stored real calls (run of 2026-10-21, [traces-td1.csv](../td1/traces-td1.csv)), not a call of the day. On question C09, for each member of the TD 2 panel, it shows the call (HTTP status, tokens, prompt fingerprint), the returned SQL, the sandbox result and the verdict. Then it runs our 2-of-3 vote without the reference:
+
+- gpt-oss-120b returns 487980 (right), Cohere and Qwen both return 0.
+- The vote keeps 0 with 2 votes, against a reference of 487980: the wrong consensus of TD 2.
+- Line 6b sends this age family to the reference recalculation.
+
 ## 3. Cross-review
 
 | Reviewer | Reviewed | File | Commit reviewed | What was found and done |
 |---|---|---|---|---|
 | Pair A | Pair B's decision | [review-A.md](../td3/review-A.md) | `06a2593` | Same figures on lines 1, 2 and 6b. Nothing to fix. Real spend of the Qwen calls is now 0, with the proof [groq-free-plan-oscar-2026-12-11.png](../td3/evidence/groq-free-plan-oscar-2026-12-11.png). |
-| Pair B | Pair C's tipping point | [review-B.md](../td3/review-B.md), [review-B-recheck.py](../td3/review-B-recheck.py) | `d5ee5fe` | Every tipping point and interval matches. There are two rounding slips (the written "0.161 x 50" gives 8.05, not 8.06; the lower bound of line 4 is 1.45, not 1.44) and two wording points (one "x of 20" read as a general rate, and r\* not marked as a lower bound). On this branch we fixed the two slide items: the formula now reads 0.1611 × 50, and r\* is written ≥ 5.0 %. The `analysis.md` fixes are left to pair C. |
+| Pair B | Pair C's tipping point | [review-B.md](../td3/review-B.md), [review-B-recheck.py](../td3/review-B-recheck.py) | `d5ee5fe` | Every tipping point and interval matches. There are two rounding slips (the written "0.161 x 50" gives 8.05, not 8.06; the lower bound of line 4 is 1.45, not 1.44) and two wording points (one "x of 20" read as a general rate, and r\* not marked as a lower bound). On this branch we fixed the two slide items: the formula now reads 0.1611 × 50, and r\* is written ≥ 5.0 %. The `analysis.md` fixes (the wording of limit 4, the two roundings, r\* written as an approximation) were applied in commit `7f180e0`, merged into `main` at 16:37 (PR #21). |
 | Pair C | Pair A's configuration table | [review-C.md](../td3/review-C.md) | `cfc1c72` | Lines 1, 2 and 6 are right. But line 6 costs only the first model, not the check the rule applies to a customer figure. Pair B had already added line 6b, which costs that check. |
 
 Fresh-clone check (Cyprien Avenel, 11/12): build_table.py, decision.py, analysis.py and check_slide3_sources.py run from a fresh clone; check_slide3_sources prints ALL OK.
@@ -101,8 +107,8 @@ Files taken from `git log --format='%an' -- <file>`.
 
 | Pair | Member | Files |
 |---|---|---|
-| A (costs) | Oscar Dujardin | [build_table.py](../td3/build_table.py), [configuration-table.csv](../td3/configuration-table.csv), [modified-case-table.csv](../td3/modified-case-table.csv), first draft of [modified-case.md](../td3/modified-case.md), upload of the data of the day, Groq Free plan evidence, [review-A.md](../td3/review-A.md), [td3/README.md](../td3/README.md) |
-| A (costs) | Cyprien Avenel | reviewers line of [review-A.md](../td3/review-A.md) (commit `b9201b9`) |
+| A (costs) | Oscar Dujardin | [build_table.py](../td3/build_table.py), [configuration-table.csv](../td3/configuration-table.csv), [modified-case-table.csv](../td3/modified-case-table.csv), first draft of [modified-case.md](../td3/modified-case.md), upload of the data of the day, Groq Free plan evidence, [review-A.md](../td3/review-A.md), [td3/README.md](../td3/README.md), day model on slide 1 and the `analysis.md` fixes of review-B (commit `7f180e0`), [demo_chain.py](../td3/demo_chain.py) |
+| A (costs) | Cyprien Avenel | reviewers line of [review-A.md](../td3/review-A.md) (commit `b9201b9`), fresh-clone check of the four TD 3 scripts (commit `62e5e97`) |
 | B (decision) | Bertrand Maigre | [decision.py](../td3/decision.py), [decision.md](../td3/decision.md), [decision-table.csv](../td3/decision-table.csv), [outcomes-per-question.csv](../td3/outcomes-per-question.csv), first version of [slides.html](../td3/slides.html) |
 | B (decision) | Jean-Baptiste Pasteau | [review-B.md](../td3/review-B.md), [review-B-recheck.py](../td3/review-B-recheck.py), modified-case decision (parts 1 to 3 of [modified-case.md](../td3/modified-case.md)), slide 3 fixes, [slide3-sources.md](../td3/slide3-sources.md), [check_slide3_sources.py](../td3/check_slide3_sources.py), this report |
 | C (analysis) | Victor Michelon | [analysis.py](../td3/analysis.py), [analysis.md](../td3/analysis.md), pair C part of [slides.html](../td3/slides.html), [review-C.md](../td3/review-C.md) |
@@ -114,8 +120,6 @@ The scripts and texts were written with help from Claude / Claude Code. We read 
 
 ## 8. Next steps
 
-- Pair C applies the fixes proposed in [review-B.md](../td3/review-B.md) to `analysis.md`.
-- Record the demonstration video (one call, the verdict, the vote) and add it to the repository.
 - Change the rule: on an HTTP 404, send the question straight to the reference instead of waiting.
 - Find a paid route or a measured price for Cohere and Dots, so that the totals of the quorums and of 6b stop being N/A, before any annual projection.
 - Hand in on Moodle with the repository URL, the full commit hash of the session and the link to this report.
