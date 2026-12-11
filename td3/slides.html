@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TD 3 - Three slides</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5f6368; --ok:#1e7b46; --okbg:#e3f3e8; --ko:#b3261e; --kobg:#fbe3e1; --na:#8a6d00; --nabg:#fff3c4; --line:#d9d9de; --accent:#2b4c7e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#eceef2; font:15px/1.4 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--ink); }
+  section { width:1280px; height:720px; margin:24px auto; background:#fff; padding:40px 52px; position:relative; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,.08); page-break-after:always; break-after:page; }
+  h1 { font-size:28px; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 20px; font-size:15px; }
+  h2 { font-size:15px; text-transform:uppercase; letter-spacing:.04em; color:var(--accent); margin:0 0 8px; }
+  .cols { display:grid; gap:28px; }
+  .c2 { grid-template-columns: 1.35fr 1fr; }
+  .c2b { grid-template-columns: 1fr 1fr; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { border-bottom:1px solid var(--line); padding:4px 6px; text-align:left; vertical-align:top; }
+  th { font-weight:600; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  table.grid th, table.grid td { text-align:center; padding:4px 2px; border:1px solid #fff; font-size:13px; }
+  table.grid th:first-child { text-align:right; padding-right:8px; white-space:nowrap; }
+  td.ok { background:var(--okbg); color:var(--ok); } td.ko { background:var(--kobg); color:var(--ko); font-weight:700; } td.na { background:var(--nabg); color:var(--na); font-weight:700; }
+  td.n { font-weight:600; padding-left:8px; }
+  .legend { font-size:12px; color:var(--muted); margin-top:4px; }
+  .box { border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin-bottom:14px; }
+  .warn { border-color:var(--ko); background:#fff8f7; }
+  .pending { border-style:dashed; color:var(--muted); }
+  ul { margin:4px 0 0 18px; padding:0; } li { margin:2px 0; }
+  .big { font-size:22px; font-weight:700; }
+  .foot { position:absolute; left:52px; right:52px; bottom:16px; font-size:11px; color:var(--muted); border-top:1px solid var(--line); padding-top:6px; }
+  .rec td { background:#eef3fb; font-weight:600; }
+  code { font-size:12px; background:#f3f4f6; padding:0 3px; border-radius:3px; }
+  section.dense { font-size:13.5px; } section.dense .box { padding:8px 12px; margin-bottom:10px; } section.dense .sub { margin-bottom:12px; } section.dense li { margin:1px 0; }
+  @media print { body { background:#fff; } section { margin:0; box-shadow:none; } @page { size:1280px 720px; margin:0; } }
+</style>
+</head>
+<body>
+
+<!-- Slide 1 -->
+<section>
+  <h1>1. The models compared</h1>
+  <p class="sub">TD 1: 5 models × 20 revenue questions on <code>boutique.sqlite</code>, last attempt of each cell, compared with our verified reference.</p>
+  <div class="cols c2">
+    <div>
+      <h2>Models × questions (TD 1)</h2>
+      <table class="grid">
+<tr><th></th><th>01</th><th>02</th><th>03</th><th>04</th><th>05</th><th>06</th><th>07</th><th>08</th><th>09</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th><th>20</th><th>right</th></tr>
+<tr><th>gpt-oss-120b</th><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="n">20/20</td></tr>
+<tr><th>gpt-oss-20b</th><td class="ok">✓</td><td class="ko">✗</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ko">✗</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="n">18/20</td></tr>
+<tr><th>dots-3-note</th><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ko">✗</td><td class="ko">✗</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ko">✗</td><td class="ko">✗</td><td class="ko">✗</td><td class="ko">✗</td><td class="ok">✓</td><td class="ok">✓</td><td class="n">14/20</td></tr>
+<tr><th>qwen3.8-27b</th><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ko">✗</td><td class="ko">✗</td><td class="ok">✓</td><td class="ok">✓</td><td class="na">–</td><td class="ok">✓</td><td class="ko">✗</td><td class="ko">✗</td><td class="ko">✗</td><td class="ok">✓</td><td class="ko">✗</td><td class="ok">✓</td><td class="n">13/20</td></tr>
+<tr><th>north-mini-code</th><td class="ok">✓</td><td class="ko">✗</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ko">✗</td><td class="ko">✗</td><td class="na">–</td><td class="ko">✗</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ko">✗</td><td class="ok">✓</td><td class="ko">✗</td><td class="ok">✓</td><td class="ko">✗</td><td class="ok">✓</td><td class="n">12/20</td></tr>
+
+      </table>
+      <p class="legend">✓ right · ✗ wrong value · – no value (C10 cohere: SQL invalid; C13 qwen: SQL rejected by the sandbox).<br>
+      Families: period C01 C04–C07 C20 · age at a date C02 C08 C09 C11 · age at the order C10 · products C03 C12–C14 · combined C15–C19.</p>
+      <h2 style="margin-top:14px">Cause of the failures</h2>
+      <table>
+        <tr><th>Family</th><th class="num">Failed cells</th><th>Cause</th></tr>
+        <tr><td>Period</td><td class="num">0 / 30</td><td>-</td></tr>
+        <tr><td>Products</td><td class="num">1 / 20</td><td>SQL rejected (qwen C13)</td></tr>
+        <tr><td>Age at a date</td><td class="num">8 / 20</td><td rowspan="3"><b>Age convention: 21 of 23 failures</b>: year difference instead of age in completed years, reference date confused with order date, wrong birth-date bounds. Plus 1 SQL invalid (cohere C10).</td></tr>
+        <tr><td>Age at the order</td><td class="num">3 / 5</td></tr>
+        <tr><td>Combined</td><td class="num">11 / 25</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>Portfolio sheet of the five models</h2>
+      <table>
+        <tr><th>Model</th><th>TD 1 route</th><th class="num">Paid route, USD / M in · out</th><th class="num">TD 1</th></tr>
+        <tr><td>gpt-oss-120b</td><td>Groq Free</td><td class="num">0.33 · 0.71</td><td class="num">20/20</td></tr>
+        <tr><td>gpt-oss-20b</td><td>Groq Free</td><td class="num">0.17 · 0.36</td><td class="num">18/20</td></tr>
+        <tr><td>qwen3.8-27b</td><td>Groq Free</td><td class="num">0.80 · 4.00</td><td class="num">13/20</td></tr>
+        <tr><td>dots-3-note :free</td><td>OpenRouter</td><td class="num">N/A, no paid route</td><td class="num">14/20</td></tr>
+        <tr><td>north-mini-code :free</td><td>OpenRouter</td><td class="num">N/A, no paid route</td><td class="num">12/20</td></tr>
+      </table>
+      <p class="legend">Paid prices: Groq Developer, read on 2026-12-02 (<code>td3/day-prices.csv</code>, console.groq.com/docs/models). Kit portfolio of 2026-09-28: 60 model × access pairs (<code>td3/portefeuille-modeles-2026-09-28.csv</code>). Cohere and Dots are not in it.</p>
+      <div class="box" style="margin-top:14px">
+        <b>Reading:</b> every model is right on period and products. The failures are concentrated on the age questions, and several models are wrong <i>on the same questions</i>: C09 (qwen, cohere, dots) and C10 (qwen and dots wrong, cohere SQL invalid). This is an observation on 20 questions, not an error rate.
+      </div>
+    </div>
+  </div>
+  <div class="foot">Evidence: td1/traces-td1.csv · td1/pivot-td1.md · td1/notes/echecs-td1.md (cause per failed cell) · td1/reference-td1.csv</div>
+</section>
+
+<!-- Slide 2 -->
+<section>
+  <h1>2. The quorum and the wrong consensus</h1>
+  <p class="sub">Our vote <code>Orchestrateur.vote_k_sur_n</code> (strict majority, a member with no value stays in n, the reference is read only after the decision).</p>
+  <div class="cols c2b">
+    <div>
+      <h2>Decisions of the vote on the 20 questions</h2>
+      <table>
+        <tr><th>Panel</th><th class="num">Right</th><th class="num">Wrong</th><th class="num">Abstain</th><th>Abstentions</th></tr>
+        <tr><td>2 of 3 {120b, cohere, qwen}</td><td class="num">15</td><td class="num"><b>1</b></td><td class="num">4</td><td>C10 C15 C17 C19</td></tr>
+        <tr><td>3 of 5 {all five}</td><td class="num">16</td><td class="num">0</td><td class="num">4</td><td>C09 C10 C15 C17</td></tr>
+        <tr><td>2 of 3 of the day {120b, 20b, day model}*</td><td class="num">20</td><td class="num">0</td><td class="num">0</td><td>-</td></tr>
+      </table>
+      <p class="legend">* the day model's lines are replays; 120b and 20b are the same family (openai). An abstention is not a detected error, and k is not the number of votes obtained.</p>
+      <h2 style="margin-top:14px">What would have detected it</h2>
+      <ul>
+        <li><b>3 of 5</b>: abstains on C09 (2 votes for 0, 2 for 487980), so nothing wrong is shown.</li>
+        <li><b>Panel by family</b> (TD 2 rule): cohere is out of the age panel (0 of 4 on that family), {120b, qwen, dots} abstains on C09.</li>
+        <li><b>Deterministic reference</b> on the age families: our recalculation with validated SQL and Python on the CSVs gives 487980.</li>
+        <li>A <b>sanity check</b>: "0 cents" while the population is not empty (6 customers) is suspicious.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="box warn">
+        <h2 style="color:var(--ko)">Real wrong consensus: C09</h2>
+        <p style="margin:0">"Revenue of customers aged exactly 25 on the reference date". Reference <b>487980</b>.<br>
+        qwen = <b>0</b>, cohere = <b>0</b>, so the 2-of-3 quorum <b>delivers 0</b>.</p>
+        <ul>
+          <li>qwen: contradictory month-day condition, empty set</li>
+          <li>cohere: compares the birth <i>year</i> with 25, plus an empty date window</li>
+          <li>Two different bugs, same value: <code>COALESCE(SUM, 0)</code> turns "no row" into 0</li>
+        </ul>
+        <p style="margin:6px 0 0">Delta query: 6 customers, 68 lines = 487980 cents, the whole gap.</p>
+      </div>
+      <div class="box">
+        <h2>Near miss: C10</h2>
+        qwen = dots = <b>119410</b>, reference 558980. The 2 of 3 abstains (cohere SQL invalid), and the 3 of 5 ties 2 against 2. A third wrong model would have made a second wrong consensus. The delta is 59 lines = 439570 cents: orders placed before the birthday, in the calendar year after the customer turned 25.
+      </div>
+    </div>
+  </div>
+  <div class="foot">Evidence: td2/A-quorum/comparaison-2sur3-3sur5.csv · td2/B-consensus/consensus_errone.py · td2/B-consensus/delta_queries.sql · td3/outcomes-per-question.csv (column 4_outcome)</div>
+</section>
+
+<!-- Slide 3 -->
+<section class="dense">
+  <h1>3. Recommended configuration: a figure displayed to the customer</h1>
+  <p class="sub">Revenue figures shown as is to partner brands in their portal. <b>Error = 50 USD</b> (30 min support at 40 USD/h + 30 USD gesture). <b>Abstention or reference = 5 USD</b> (7.5 min of analyst recalculation). These are assumptions of the use case, not measurements.</p>
+  <div class="cols c2">
+    <div>
+      <h2>Total per question = calls + W/20 × 50 + (NA + ref)/20 × 5</h2>
+      <table>
+        <tr><th>Configuration</th><th class="num">R / W / NA</th><th class="num">API equiv. calls / q</th><th class="num">Real spend</th><th class="num">Total / q (USD)</th></tr>
+        <tr><td>1. gpt-oss-20b alone</td><td class="num">18 / 2 / 0</td><td class="num">0.00019753</td><td class="num">N/A</td><td class="num">5.00019753</td></tr>
+        <tr><td>2. gpt-oss-120b alone (no check)</td><td class="num">20 / 0 / 0</td><td class="num">0.00039450</td><td class="num">N/A</td><td class="num">0.00039450</td></tr>
+        <tr><td>4. quorum TD 2 (C09 wrong)</td><td class="num">15 / 1 / 4</td><td class="num">N/A (40/60)</td><td class="num">N/A</td><td class="num">N/A = 3.50 + calls</td></tr>
+        <tr><td>5. quorum of the day (not deployable)</td><td class="num">20 / 0 / 0</td><td class="num">N/A (40/60)</td><td class="num">N/A</td><td class="num">N/A = 0.00 + calls</td></tr>
+        <tr><td>6. routing rule, no check</td><td class="num">20 / 0 / 0</td><td class="num">0.00025083</td><td class="num">N/A</td><td class="num">0.00025083</td></tr>
+        <tr class="rec"><td>6b. routing rule + customer check ✔</td><td class="num">20 / 0 / 0</td><td class="num">N/A (26/40)</td><td class="num">N/A</td><td class="num">N/A = 2.50 + calls</td></tr>
+      </table>
+      <p class="legend">Real spend N/A: empty <code>cost_native</code> on Groq and no dated proof of the Free plan. Known call subtotal of 6b: 0.00051607 USD/q (Dots and Cohere have no price). Prices from Groq Developer, 2026-12-02.</p>
+      <h2 style="margin-top:12px">Routing rule and its customer check (TD 2)</h2>
+      <table>
+        <tr><th>Family</th><th>First model</th><th>Check before showing</th></tr>
+        <tr><td>Period, products</td><td>gpt-oss-20b</td><td>2-of-3 quorum of distinct families; abstention goes to the reference</td></tr>
+        <tr><td>Age at a date</td><td>gpt-oss-120b</td><td>deterministic reference (validated SQL + Python)</td></tr>
+        <tr><td>Age at the order, combined</td><td>gpt-oss-20b</td><td>deterministic reference</td></tr>
+      </table>
+      <p class="legend">Fallback model under the same check: 20b unavailable → 120b; 120b unavailable on age → wait, then abstain, then reference.</p>
+    </div>
+    <div>
+      <div class="box">
+        <h2>Why 6b</h2>
+        <ul>
+          <li>Lines 2 and 6 are cheaper, but they have <b>no check</b>, and their 0 of 20 is not a guarantee.</li>
+          <li>On the age families the models were <b>wrong together</b> (C09, C10).</li>
+          <li>Line 4 showed the customer <b>0 instead of 487980</b>. Its errors and abstentions part alone is 3.50 USD, more than the 2.50 USD of 6b.</li>
+          <li>The cost is human, not tokens: about 2.50 USD of reference work against about 0.0005 USD of calls.</li>
+        </ul>
+      </div>
+      <div class="box pending">
+        <h2>Tipping point, uncertainty (pair C)</h2>
+        Figures to be inserted by pair C: tipping point between 6b and line 6 / line 4; 95 % interval on 0 of 20 (0 % to 16.1 %) and decision re-run at the upper bound.
+      </div>
+      <div class="box">
+        <h2>What our work does not cover</h2>
+        <ul>
+          <li>20 questions from one test bench: no error rate, no permanent ranking, no error bound guaranteed by quorum.</li>
+          <li>Error and abstention costs are assumed, not measured.</li>
+          <li>A ready-made reference exists only for these 20 questions.</li>
+          <li>Day model lines are replays; totals with Dots or Cohere stay N/A.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Evidence: td3/decision-table.csv and td3/decision.md (<code>python td3/decision.py</code>) · td3/configuration-table.csv (<code>python td3/build_table.py</code>) · td3/day-prices.csv · each figure is linked in td3/slide3-sources.md (step 6)</div>
+</section>
+
+</body>
+</html>
