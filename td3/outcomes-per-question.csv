@@ -1,0 +1,21 @@
+case_id,family,reference,1_value,1_outcome,2_value,2_outcome,3_value,3_outcome,4_value,4_outcome,5_value,5_outcome,6_value,6_outcome,6b_value,6b_outcome
+C01,period,792800,792800,right,792800,right,792800,right,792800,right,792800,right,792800,right,792800,right
+C02,age at a date,590320,0,wrong,590320,right,590320,right,590320,right,590320,right,590320,right,590320,right (reference)
+C03,products,936350,936350,right,936350,right,936350,right,936350,right,936350,right,936350,right,936350,right
+C04,period,2826250,2826250,right,2826250,right,2826250,right,2826250,right,2826250,right,2826250,right,2826250,right
+C05,period,38480,38480,right,38480,right,38480,right,38480,right,38480,right,38480,right,38480,right
+C06,period,0,0,right,0,right,0,right,0,right,0,right,0,right,0,right
+C07,period,13970,13970,right,13970,right,13970,right,13970,right,13970,right,13970,right,13970,right
+C08,age at a date,605580,605580,right,605580,right,605580,right,605580,right,605580,right,605580,right,605580,right (reference)
+C09,age at a date,487980,487980,right,487980,right,487980,right,0,wrong,487980,right,487980,right,487980,right (reference)
+C10,age at the order,558980,558980,right,558980,right,558980,right,,no answer,558980,right,558980,right,558980,right (reference)
+C11,age at a date,446690,322160,wrong,446690,right,446690,right,446690,right,446690,right,446690,right,446690,right (reference)
+C12,products,1666490,1666490,right,1666490,right,1666490,right,1666490,right,1666490,right,1666490,right,1666490,right
+C13,products,107740,107740,right,107740,right,107740,right,107740,right,107740,right,107740,right,107740,right
+C14,products,0,0,right,0,right,0,right,0,right,0,right,0,right,0,right
+C15,combined,168680,168680,right,168680,right,168680,right,,no answer,168680,right,168680,right,168680,right (reference)
+C16,combined,376740,376740,right,376740,right,376740,right,376740,right,376740,right,376740,right,376740,right (reference)
+C17,combined,258180,258180,right,258180,right,258180,right,,no answer,258180,right,258180,right,258180,right (reference)
+C18,combined,62480,62480,right,62480,right,25290,wrong,62480,right,62480,right,62480,right,62480,right (reference)
+C19,combined,1990,1990,right,1990,right,0,wrong,,no answer,1990,right,1990,right,1990,right (reference)
+C20,period,1106090,1106090,right,1106090,right,1106090,right,1106090,right,1106090,right,1106090,right,1106090,right
