@@ -75,7 +75,7 @@ Wilson interval, with p = 0 / 20, n = 20, z = 1.96:
 **The interval contains the tipping point** r\* = 5.0 %. So 20 questions cannot tell whether line 6 is above or below 1 wrong answer in 20.
 
 **The decision checked again at the upper bound, r = 16.1 %:**
-- Line 6: 0.00025083 + 0.161 x 50 = **8.06 USD per question.**
+- Line 6: 0.00025083 + 0.16113 x 50 = **8.06 USD per question.**
 - Line 6b: ≥ **2.50 USD per question.**
 - **The recommendation of 6b holds.** At the upper bound, the check costs about 3 times less than the errors it avoids.
 - How robust this is to the reference cost: at the upper bound, 6b stays cheaper as long as one reference recomputation costs less than **16.1 USD** (0.161 x 50 / (10/20)). Pair B estimated 5 USD, so the decision still holds if new questions make the reference about 3 times more expensive.
@@ -84,7 +84,7 @@ Wilson interval, with p = 0 / 20, n = 20, z = 1.96:
 
 **For tipping point 2, the frequency used is line 4's 1 of 20 wrong:** its interval runs from **0.9 % to 23.6 %**.
 - At the upper bound, line 4 costs 0.236 x 50 + 1.00 = **12.8 USD per question**, so 6b wins clearly.
-- At the lower bound, line 4 costs 0.0089 x 50 + 1.00 = **1.44 USD per question**, which is less than 6b's 2.50 USD.
+- At the lower bound, line 4 costs 0.0089 x 50 + 1.00 + 0.00145 = **1.45 USD per question**, which is less than 6b's 2.50 USD.
 - Line 4 and 6b break even when line 4's error rate reaches (2.50 - 1.00) / 50 = **3.0 %**, which is inside the interval. So 20 questions do not prove that 6b beats line 4.
 - What tips the choice is not a rate but a mechanism seen in the traces: a **wrong consensus** (C09, where cohere and qwen agree on 0) goes through the vote. The reference of 6b does not have this failure mode.
 
@@ -93,8 +93,8 @@ Wilson interval, with p = 0 / 20, n = 20, z = 1.96:
 1. **The 20 questions are neither independent nor drawn from real traffic.** They were written for the exercise, on a single database (`td1/`), and they come in families that share the same SQL pattern (period, age, products, combined). One error on a pattern repeats. The effective sample is therefore smaller than 20, and the Wilson interval, which assumes independent questions, is too narrow.
 2. **Reference values exist only on this test bench.** `td1/reference-td1.csv` covers C01 to C20. For a new customer question, nobody has written or validated the query, and 5 USD per reference is an assumption, not a measurement. Section 2 shows that the decision tolerates a cost of up to 16.1 USD per reference.
 3. **The day-model lines are replays** (`nature = replay`, [traces-day-model.csv](traces-day-model.csv)), not calls made today. That model has no paid endpoint, so lines 3 and 5 cost N/A.
-4. **20 questions give no general error rate, no lasting ranking of the models, and no error bound guaranteed by a quorum.** Observing 0 of 20 wrong means "at most about 16 % at 95 %", not "0 %". In the modified case ([modified-case-table.csv](modified-case-table.csv), gpt-oss-120b withdrawn), the quorum of the day drops to 16 right and 4 abstentions.
-5. **The error and abstention costs (50 USD and 5 USD) are assumptions of the use case** set by pair B, not measurements. The tipping points move with them: r\* = (10/20 x A) / E. To recompute them, use `--error-cost` and `--abstention-cost`.
+4. **20 questions give no general error rate, no lasting ranking of the models, and no error bound guaranteed by a quorum.** Observing 0 of 20 wrong on this bench is compatible, at 95 % and assuming independent questions, with a true rate of up to about 16 %; it is not 0 % and not a general error rate (wording proposed by pair B in review-B.md). In the modified case ([modified-case-table.csv](modified-case-table.csv), gpt-oss-120b withdrawn), the quorum of the day drops to 16 right and 4 abstentions.
+5. **The error and abstention costs (50 USD and 5 USD) are assumptions of the use case** set by pair B, not measurements. The tipping points move with them: r\* ≈ (10/20 x A) / E (the call costs, a few ten-thousandths of a USD, are left out). To recompute them, use `--error-cost` and `--abstention-cost`.
 6. **Tipping point 1 assumes that the check of 6b catches every error of line 6.** On the 10 questions under a quorum, a wrong consensus remains possible: two models agreeing on a wrong value, as on C09 in line 4. 6b is not error-free. It is only error-free on these 20 questions.
 7. **The totals of lines 4, 5 and 6b are lower bounds** (Cohere, Dots and the day model are unpriced), and so are the tipping points derived from them.
 8. **Each call was run once** (`attempts` = 1, TD 1 run of 2026-10-21). The providers decide which version of each model they serve, and a second run may give other answers.

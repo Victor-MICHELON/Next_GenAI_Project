@@ -40,7 +40,7 @@
 <!-- Slide 1 -->
 <section>
   <h1>1. The models compared</h1>
-  <p class="sub">TD 1: 5 models × 20 revenue questions on <code>boutique.sqlite</code>, last attempt of each cell, compared with our verified reference.</p>
+  <p class="sub">TD 1: 5 models, plus the day model (replayed traces received at 13:30), × 20 revenue questions on <code>boutique.sqlite</code>, last attempt of each cell, compared with our verified reference.</p>
   <div class="cols c2">
     <div>
       <h2>Models × questions (TD 1)</h2>
@@ -50,7 +50,7 @@
 <tr><th>gpt-oss-20b</th><td class="ok">✓</td><td class="ko">✗</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ko">✗</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="n">18/20</td></tr>
 <tr><th>dots-3-note</th><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ko">✗</td><td class="ko">✗</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ko">✗</td><td class="ko">✗</td><td class="ko">✗</td><td class="ko">✗</td><td class="ok">✓</td><td class="ok">✓</td><td class="n">14/20</td></tr>
 <tr><th>qwen3.8-27b</th><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ko">✗</td><td class="ko">✗</td><td class="ok">✓</td><td class="ok">✓</td><td class="na">–</td><td class="ok">✓</td><td class="ko">✗</td><td class="ko">✗</td><td class="ko">✗</td><td class="ok">✓</td><td class="ko">✗</td><td class="ok">✓</td><td class="n">13/20</td></tr>
-<tr><th>north-mini-code</th><td class="ok">✓</td><td class="ko">✗</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ko">✗</td><td class="ko">✗</td><td class="na">–</td><td class="ko">✗</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ko">✗</td><td class="ok">✓</td><td class="ko">✗</td><td class="ok">✓</td><td class="ko">✗</td><td class="ok">✓</td><td class="n">12/20</td></tr>
+<tr><th>north-mini-code</th><td class="ok">✓</td><td class="ko">✗</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ko">✗</td><td class="ko">✗</td><td class="na">–</td><td class="ko">✗</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ko">✗</td><td class="ok">✓</td><td class="ko">✗</td><td class="ok">✓</td><td class="ko">✗</td><td class="ok">✓</td><td class="n">12/20</td></tr><tr><th>ling-3.0-flash (day model, replay)</th><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ko">✗</td><td class="ko">✗</td><td class="ok">✓</td><td class="n">18/20</td></tr>
 
       </table>
       <p class="legend">✓ right · ✗ wrong value · – no value (C10 cohere: SQL invalid; C13 qwen: SQL rejected by the sandbox).<br>
@@ -73,9 +73,9 @@
         <tr><td>gpt-oss-20b</td><td>Groq Free</td><td class="num">0.17 · 0.36</td><td class="num">18/20</td></tr>
         <tr><td>qwen3.8-27b</td><td>Groq Free</td><td class="num">0.80 · 4.00</td><td class="num">13/20</td></tr>
         <tr><td>dots-3-note :free</td><td>OpenRouter</td><td class="num">N/A, no paid route</td><td class="num">14/20</td></tr>
-        <tr><td>north-mini-code :free</td><td>OpenRouter</td><td class="num">N/A, no paid route</td><td class="num">12/20</td></tr>
+        <tr><td>north-mini-code :free</td><td>OpenRouter</td><td class="num">N/A, no paid route</td><td class="num">12/20</td></tr><tr><td>ling-3.0-flash :free (day model)</td><td>OpenRouter (replay)</td><td class="num">N/A, no endpoint</td><td class="num">18/20</td></tr>
       </table>
-      <p class="legend">Paid prices: Groq Developer, read on 2026-12-02 (<code>td3/day-prices.csv</code>, console.groq.com/docs/models). Kit portfolio of 2026-09-28: 60 model × access pairs (<code>td3/portefeuille-modeles-2026-09-28.csv</code>). Cohere and Dots are not in it.</p>
+      <p class="legend">Paid prices: Groq Developer, read on 2026-12-02 (<code>td3/day-prices.csv</code>, console.groq.com/docs/models). Kit portfolio of 2026-09-28: 60 model × access pairs (<code>td3/portefeuille-modeles-2026-09-28.csv</code>). Cohere, Dots and the day model are not in it.</p>
       <div class="box" style="margin-top:14px">
         <b>Reading:</b> every model is right on period and products. The failures are concentrated on the age questions, and several models are wrong <i>on the same questions</i>: C09 (qwen, cohere, dots) and C10 (qwen and dots wrong, cohere SQL invalid). This is an observation on 20 questions, not an error rate.
       </div>
