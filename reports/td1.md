@@ -10,12 +10,12 @@ On a utilisé `skeleton-multi-llm-en.py` sans changer le prompt : même message 
 
 ## 2. La référence
 
-On a calculé les 20 références avec [compute_references.py](../compute_references.py), qui fait le calcul de deux façons :
+On a calculé les 20 références avec [compute_references.py](../td1/compute_references.py), qui fait le calcul de deux façons :
 
 - une requête SQLite par question, exécutée sur `data/boutique.sqlite` en lecture seule ;
 - un recalcul en Python pur à partir des trois CSV de `data/`, sans SQL.
 
-Le script n'écrit [reference-td1.csv](../reference-td1.csv) que si les deux méthodes donnent la même valeur pour les 20 questions. Les 20 valeurs ont été confirmées par le corrigé du prof au premier essai.
+Le script n'écrit [reference-td1.csv](../td1/reference-td1.csv) que si les deux méthodes donnent la même valeur pour les 20 questions. Les 20 valeurs ont été confirmées par le corrigé du prof au premier essai.
 
 Les conventions qu'on a appliquées :
 
@@ -26,7 +26,7 @@ Les conventions qu'on a appliquées :
 
 ## 3. Résultats
 
-Le tableau croisé modèles x questions est dans [pivot-td1.md](../pivot-td1.md). Il est généré depuis [model-question-comparison-en.csv](../model-question-comparison-en.csv), qui contient une ligne finale par cellule.
+Le tableau croisé modèles x questions est dans [pivot-td1.md](../td1/pivot-td1.md). Il est généré depuis [model-question-comparison-en.csv](../td1/model-question-comparison-en.csv), qui contient une ligne finale par cellule.
 
 | Modèle | Correct | incorrect | SQL invalide ou rejeté |
 |---|---:|---:|---:|
@@ -38,11 +38,11 @@ Le tableau croisé modèles x questions est dans [pivot-td1.md](../pivot-td1.md)
 
 Au total, 77 cellules sur 100 sont correctes. Aucun accès n'a été refusé et aucune cellule n'est restée non exécutée. Ces scores viennent d'un seul passage de 20 questions sur une seule base : ce n'est pas un classement général des modèles.
 
-Le résumé par modèle (index public, prix d'une route payante, résultats par famille) est dans [five-model-summary-en.csv](../five-model-summary-en.csv).
+Le résumé par modèle (index public, prix d'une route payante, résultats par famille) est dans [five-model-summary-en.csv](../td1/five-model-summary-en.csv).
 
 ## 4. Échecs et causes
 
-L'analyse cellule par cellule est dans [notes/echecs-td1.md](../notes/echecs-td1.md). Pour chaque échec, on y donne le SQL, la valeur, la référence et une cause qu'on peut lire dans le SQL ou dans le message d'erreur. Les traces brutes sont [traces-A.csv](../traces-A.csv) à [traces-E.csv](../traces-E.csv), les fichiers d'état `state-A.jsonl` à `state-E.jsonl`, et la fusion [traces-td1.csv](../traces-td1.csv) faite avec [merge_traces.py](../merge_traces.py).
+L'analyse cellule par cellule est dans [notes/echecs-td1.md](../td1/notes/echecs-td1.md). Pour chaque échec, on y donne le SQL, la valeur, la référence et une cause qu'on peut lire dans le SQL ou dans le message d'erreur. Les traces brutes sont [traces-A.csv](../td1/traces-A.csv) à [traces-E.csv](../td1/traces-E.csv), les fichiers d'état `state-A.jsonl` à `state-E.jsonl`, et la fusion [traces-td1.csv](../td1/traces-td1.csv) faite avec [merge_traces.py](../td1/merge_traces.py).
 
 Échecs par famille, sur les 5 modèles :
 
@@ -72,9 +72,9 @@ Les deux échecs qui ne viennent pas de l'âge :
   - `tokens_reasoning` est vide sur les 20 lignes Qwen, lancé avec `reasoning_effort` à `none`.
   - On a laissé ces cases vides, sans les remplacer par 0.
 - Natures :
-  - les 100 lignes de [traces-td1.csv](../traces-td1.csv) sont `real` ;
+  - les 100 lignes de [traces-td1.csv](../td1/traces-td1.csv) sont `real` ;
   - il n'y a aucune ligne `replay` ;
-  - les 60 lignes de [traces-demo.csv](../traces-demo.csv) sont `simulation`, elles restent dans un fichier à part et n'entrent dans aucun score.
+  - les 60 lignes de [traces-demo.csv](../td1/traces-demo.csv) sont `simulation`, elles restent dans un fichier à part et n'entrent dans aucun score.
 - Trace C, cellule C18 : elle a d'abord été notée `incorrect` contre une référence erronée (286650). Le modèle renvoyait 62480, la valeur de la référence validée. La ligne a été re-notée dans `traces-C.csv` et `state-C.jsonl` (commit 33a097d), sans nouvel appel. La valeur d'origine reste dans l'historique git.
 - Index publics et prix :
   - Les prix du résumé viennent de l'étape 2 de `methode-cout-en.md` : route Groq Developer vérifiée le 05/10/2026 pour les trois modèles Groq.
@@ -86,12 +86,12 @@ On était six pour huit rôles, donc les rôles F à H (contrôle des référenc
 
 | Membre | Rôle | Ce qu'il a fait |
 |---|---|---|
-| Bertrand Maigre | A, puis F-H | Lot `groq:openai/gpt-oss-120b` (20/20) et [role-A-run.md](role-A-run.md) ; deuxième calcul des références ; analyse des échecs ([analyze_failures.py](../analyze_failures.py), [notes/echecs-td1.md](../notes/echecs-td1.md)), `model-question-comparison-en.csv` et tableau croisé ; re-notation de la cellule Cohere C18 |
-| Victor Michelon | B | Création du dépôt ; lot `groq:openai/gpt-oss-20b` ([traces-B.csv](../traces-B.csv)) |
-| Cyprien Avnel | C | Lot `openrouter:cohere/north-mini-code:free` ([traces-C.csv](../traces-C.csv)) |
-| Oscar Dujardin | D | Lot `groq:qwen/qwen3.8-27b` ([traces-D.csv](../traces-D.csv)) ; tableau des membres et nettoyage du dépôt |
-| Héloïse Moynot | E | Lot `openrouter:dots-studio/dots-3-note-preview:free` ([traces-E.csv](../traces-E.csv)) et premières causes d'échec ([model-question-comparison-E.csv](../model-question-comparison-E.csv)) |
-| Jean-Baptiste Pasteau | F-H | Calcul des 20 références ([compute_references.py](../compute_references.py)) ; fusion des traces ([merge_traces.py](../merge_traces.py)) ; résumé des cinq modèles ([fill_summary.py](../fill_summary.py)) ; prompt, README et ce compte rendu |
+| Bertrand Maigre | A, puis F-H | Lot `groq:openai/gpt-oss-120b` (20/20) et [role-A-run.md](../td1/reports/role-A-run.md) ; deuxième calcul des références ; analyse des échecs ([analyze_failures.py](../td1/analyze_failures.py), [notes/echecs-td1.md](../td1/notes/echecs-td1.md)), `model-question-comparison-en.csv` et tableau croisé ; re-notation de la cellule Cohere C18 |
+| Victor Michelon | B | Création du dépôt ; lot `groq:openai/gpt-oss-20b` ([traces-B.csv](../td1/traces-B.csv)) |
+| Cyprien Avnel | C | Lot `openrouter:cohere/north-mini-code:free` ([traces-C.csv](../td1/traces-C.csv)) |
+| Oscar Dujardin | D | Lot `groq:qwen/qwen3.8-27b` ([traces-D.csv](../td1/traces-D.csv)) ; tableau des membres et nettoyage du dépôt |
+| Héloïse Moynot | E | Lot `openrouter:dots-studio/dots-3-note-preview:free` ([traces-E.csv](../td1/traces-E.csv)) et premières causes d'échec ([model-question-comparison-E.csv](../td1/model-question-comparison-E.csv)) |
+| Jean-Baptiste Pasteau | F-H | Calcul des 20 références ([compute_references.py](../td1/compute_references.py)) ; fusion des traces ([merge_traces.py](../td1/merge_traces.py)) ; résumé des cinq modèles ([fill_summary.py](../td1/fill_summary.py)) ; prompt, README et ce compte rendu |
 
 ## 7. Utilisation d'outils d'IA
 
@@ -99,6 +99,6 @@ On a utilisé des assistants de code (Claude Code et Codex) pour nous aider à �
 
 ## 8. Pour le TD 2
 
-- Lire [atelier-vote.py](../atelier-vote.py) et préparer la règle de vote k-sur-n à partir des traces qu'on a gardées, sans nouvel appel.
+- Lire [atelier-vote.py](../td1/atelier-vote.py) et préparer la règle de vote k-sur-n à partir des traces qu'on a gardées, sans nouvel appel.
 - Regarder en priorité C09, C10, C15 et C17. Plusieurs modèles s'y trompent, et il faut voir si deux d'entre eux tombent d'accord sur la même valeur fausse. Dans ce cas, le vote doit le signaler au lieu de choisir une valeur.
 - Penser au routage : d'après ce lot, les questions de période et de produits passent avec tous les modèles, alors que les questions d'âge demandent `gpt-oss-120b` ou un contrôle en plus.
