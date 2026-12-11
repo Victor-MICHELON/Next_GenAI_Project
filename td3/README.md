@@ -3,7 +3,49 @@
 Statement: [enonce-td3-en](enonce-td3-en.html) ([md](enonce-td3-en.md), [pdf](enonce-td3-en.pdf)).
 Report: [../reports/td3.md](../reports/td3.md).
 
-| File | Role |
+## Rebuild the tables (from the root of the repository, fresh clone, no network)
+
+```bash
+python td3/build_table.py                                   # -> td3/configuration-table.csv
+python td3/build_table.py --withdrawn openai/gpt-oss-120b   # -> td3/modified-case-table.csv (modified case)
+```
+
+Python 3.10 or later, standard library only. On Linux and macOS, use `python3`.
+The quorum lines reuse our TD 2 vote, `Orchestrateur.vote_k_sur_n` in `td1/skeleton-multi-llm-en.py`.
+
+## Where each file is
+
+| File | Content |
 |---|---|
-| [methode-cout-en](methode-cout-en.html) | Cost method, step by step |
-| [portefeuille-modeles-en](portefeuille-modeles-en.html) / `portefeuille-modeles-2026-09-28.csv` | Model portfolio with prices |
+| `day-prices.csv`, `traces-day-model.csv`, `traces-day-model.jsonl`, `modified-case-en.md` | Data of the day, **as received at 13:30**, not modified |
+| `build_table.py` | Computes both tables from `td1/traces-td1.csv`, `td3/traces-day-model.csv`, `td3/day-prices.csv` and `td1/reference-td1.csv` |
+| `configuration-table.csv` | Step 1: six configurations on the data of the day |
+| `modified-case-table.csv` | Step 5: the same six lines with gpt-oss-120b withdrawn |
+| `decision.md` | Step 2: use case, cost of an error and of an abstention, recommended configuration and its check |
+| `analysis.md` | Step 3: tipping point, 95 % interval, limits |
+| slides | Step 2: the three slides |
+| `review-A.md`, `review-B.md`, `review-C.md` | Step 4: cross-review of each pair |
+| `modified-case.md` | Step 5: new table, new decision, difference explained |
+| `slide3-sources.md` | Step 6: each figure of the third slide and its evidence |
+| `methode-cout-en`, `portefeuille-modeles-en` | Kit documents (cost method, portfolio) |
+
+## One call computed by hand
+
+Trace line `groq:openai/gpt-oss-120b:C01` of `td1/traces-td1.csv` (real call of 2026-10-21):
+`tokens_prompt` = 638, `tokens_completion` = 102 (its 20 `tokens_reasoning` are already inside, counted once).
+
+Price of the day for gpt-oss-120b on its paid route (Groq Developer), `td3/day-prices.csv`:
+0.33 USD per million input tokens, 0.71 USD per million output tokens, read on 2026-12-02,
+source https://console.groq.com/docs/models.
+
+(638 × 0.33 + 102 × 0.71) / 1,000,000 = (210.54 + 72.42) / 1,000,000 = **0.00028296 USD** excluding tax (API equivalent).
+Real spend of this call: N/A (`cost_native` is empty on Groq, and no dated proof of the Free plan is in the repository).
+
+## Rules applied in the tables
+
+- Every call counts in `attempts`, every member of a quorum included.
+- A call refused before any answer (modified case: HTTP 404) stays in `attempts`, goes into `access_failures`, has no tokens and costs 0.
+- A model with no dated price of the exact same model (Cohere, Dots, the day model): API equivalent **N/A**, never 0; coverage = costed calls / calls with an answer; the known subtotal is not the cost of the configuration.
+- Cost per question = total / 20 questions asked.
+- Real spend and API equivalent are two separate columns, never added.
+- right + wrong + no answer = 20 on every line (checked by the script).
