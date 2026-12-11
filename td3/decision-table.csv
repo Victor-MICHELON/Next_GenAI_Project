@@ -1,0 +1,8 @@
+configuration,calls,right,wrong,no_answer,sent_to_reference,outcomes_check,coverage,calls_api_equivalent_per_question_usd,known_subtotal_per_question_usd,error_part_usd,abstention_and_reference_part_usd,total_per_question_usd,error_cost_usd,abstention_cost_usd
+1. gpt-oss-20b alone,20,18,2,0,0,same as pair A,20/20,0.00019753,,5.00,0.00,5.00019753,50.0,5.0
+2. gpt-oss-120b alone,20,20,0,0,0,same as pair A,20/20,0.00039450,,0.00,0.00,0.00039450,50.0,5.0
+3. day model alone (ling-3.0-flash-sante),20,18,2,0,0,same as pair A,0/20,N/A,,5.00,0.00,N/A (errors 5.00 + abstentions/references 0.00 + calls N/A),50.0,5.0
+4. 2-of-3 quorum of TD 2,60,15,1,4,0,same as pair A,40/60,N/A,0.00145042,2.50,1.00,N/A (errors 2.50 + abstentions/references 1.00 + calls N/A),50.0,5.0
+5. 2-of-3 quorum of the day,60,20,0,0,0,same as pair A,40/60,N/A,0.00059204,0.00,0.00,N/A (errors 0.00 + abstentions/references 0.00 + calls N/A),50.0,5.0
+6. our TD 2 routing rule,20,20,0,0,0,same as pair A,20/20,0.00025083,,0.00,0.00,0.00025083,50.0,5.0
+6b. routing rule + customer check of the rule,40,20,0,0,10,not in the table of pair A (line added by pair B),26/40,N/A,0.00051607,0.00,2.50,N/A (errors 0.00 + abstentions/references 2.50 + calls N/A),50.0,5.0
