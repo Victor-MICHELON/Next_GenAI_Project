@@ -53,6 +53,14 @@ DAY = "inclusionai/ling-3.0-flash-sante:free"
 # and what to do when the first model is unavailable.
 AGE_AT_DATE = {"C02", "C08", "C09", "C11"}
 
+# Real spend on Groq: cost_native is empty, so 0 is written only with a dated proof
+# of the Free plan of the account that made the calls. Add one line per proof.
+GROQ_FREE_PLAN_PROOF = {
+    QWEN: "td3/evidence/groq-free-plan-oscar-2026-12-11.png (account of member D, Oscar, read on 2026-12-11)",
+    # M120: "td3/evidence/groq-free-plan-<member A>-<date>.png",
+    # M20:  "td3/evidence/groq-free-plan-<member B>-<date>.png",
+}
+
 
 def routing_first_model(case_id):
     return M120 if case_id in AGE_AT_DATE else M20
@@ -135,7 +143,12 @@ def call(model, case_id, traces, prices, withdrawn):
     price = prices.get(model, {}).get("price")
     cost = (tin * price[0] + tout * price[1]) / 1_000_000 if price else None
     native = row["cost_native"]
-    spend = float(native) if native != "" else None  # empty cost_native on Groq: N/A (no plan proof)
+    if native != "":
+        spend = float(native)
+    elif model in GROQ_FREE_PLAN_PROOF:
+        spend = 0.0  # Groq Free plan, dated proof in the repository
+    else:
+        spend = None  # empty cost_native and no proof of the plan: N/A
     return {"model": model, "refused": row["http_status"] not in ("200", ""), "value": int(float(row["value"])) if answered else None,
             "tokens_in": tin, "tokens_out": tout, "cost": cost, "spend": spend,
             "latency": float(row["latency_ms"] or 0) / 1000, "nature": row["nature"], "trace_file": row["trace_file"],
@@ -210,10 +223,7 @@ def build(config, traces, prices, refs, vote, withdrawn):
         "known_subtotal_usd_ex_tax": "" if subtotal is None else ("N/A (no call can be costed)" if subtotal == "none" else fmt(subtotal)),
         "api_equivalent_per_question_usd_ex_tax": fmt(None if total is None else total / len(CASES)),
         "actual_spend_usd_ex_tax": fmt(sum(c["spend"] for c in calls)) if spend_known else "N/A",
-        "actual_spend_evidence": ("cost_native of the traces (OpenRouter :free routes = 0); refused calls = 0"
-                                  if spend_known else
-                                  "N/A: cost_native is empty on the Groq lines and no dated proof of the Groq Free plan "
-                                  "is in the repository (td1/reports/role-A-run.md)"),
+        "actual_spend_evidence": spend_evidence(models, spend_known, sorted({c["model"] for c in calls if c["spend"] is None})),
         **outcome,
         "elapsed_seconds": f"{sum(c['latency'] for c in known):.1f}",
         "price_date": "; ".join(f"{m}: {prices[m]['date']}" for m in priced) or "N/A",
@@ -221,6 +231,17 @@ def build(config, traces, prices, refs, vote, withdrawn):
         "trace_file": "; ".join(sorted({c["trace_file"] for c in calls})),
         "limitations": limitations(config, models, prices, withdrawn),
     }
+
+
+def spend_evidence(models, spend_known, missing):
+    proofs = [GROQ_FREE_PLAN_PROOF[m] for m in models if m in GROQ_FREE_PLAN_PROOF]
+    text = "cost_native of the traces (OpenRouter :free routes = 0); refused calls = 0"
+    if proofs:
+        text += "; Groq Free plan: " + "; ".join(proofs)
+    if not spend_known:
+        text = ("N/A: cost_native is empty on the Groq lines of " + ", ".join(missing)
+                + " and no dated proof of the Free plan of that account is in the repository")
+    return text
 
 
 def limitations(config, models, prices, withdrawn):
@@ -231,7 +252,7 @@ def limitations(config, models, prices, withdrawn):
     if DAY in models:
         notes.append("day model lines are replayed (nature replay), not calls of the day")
     if config["kind"] == "routing":
-        notes.append("one call per question to the first model of the rule; the checks of the rule are not costed here")
+        notes.append("lower bound: one call per question to the first model of the rule only; the checks of the rule for a customer figure (quorum or reference) are costed by pair B in line 6b of td3/decision-table.csv")
     if withdrawn & set(models):
         notes.append("modified case: " + ", ".join(sorted(withdrawn)) + " withdrawn, every call refused (HTTP 404), cost 0")
     return "; ".join(notes)

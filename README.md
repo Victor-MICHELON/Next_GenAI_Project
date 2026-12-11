@@ -10,16 +10,27 @@ Les documents fournis par le prof (énoncés, consigne, guide, portefeuille, mé
 |---|---|---|
 | Victor Michelon | `Victor-MICHELON` | Création du dépôt ; opérateur B : lot `groq:openai/gpt-oss-20b` (`traces-B.csv`, `state-B.jsonl`) |
 | Bertrand Maigre | `BertrandM78` | Opérateur A : lot `groq:openai/gpt-oss-120b` et [td1/reports/role-A-run.md](td1/reports/role-A-run.md) ; deuxième calcul des références (`scripts/`) ; analyse des échecs (`analyze_failures.py`, `notes/echecs-td1.md`), `model-question-comparison-en.csv` et tableau croisé (`pivot.py`) |
-| Jean-Baptiste Pasteau | - | Références C01 à C20 (`compute_references.py`) ; fusion des traces (`merge_traces.py`) ; résumé des cinq modèles (`fill_summary.py`) ; prompt, README et [reports/td1.md](reports/td1.md) |
+| Jean-Baptiste Pasteau | `JB-PST` | Références C01 à C20 (`compute_references.py`) ; fusion des traces (`merge_traces.py`) ; résumé des cinq modèles (`fill_summary.py`) ; prompt, README et [reports/td1.md](reports/td1.md) |
 | Oscar Dujardin | `OscarDjr` | Opérateur D : lot `groq:qwen/qwen3.8-27b` (`traces-D.csv`, `state-D.jsonl`) ; tableau des membres et nettoyage du dépôt |
 | Cyprien Avnel | `cyp44avenel-droid` | Opérateur C : lot `openrouter:cohere/north-mini-code:free` (`traces-C.csv`, `state-C.jsonl`) |
 | Héloïse Moynot | - | Opératrice E : lot `openrouter:dots-studio/dots-3-note-preview:free` (`traces-E.csv`, `state-E.jsonl`) et premières causes d'échec (`model-question-comparison-E.csv`) |
 
 Le partage du travail est détaillé dans le compte rendu de chaque TD.
 
+## Organisation du dépôt
+
+| Dossier ou fichier | Contenu |
+|---|---|
+| [td1/](td1/) | TD 1 (21/10) : références, traces des 5 modèles, analyse des échecs, résumés. Les commandes se lancent depuis `td1/` |
+| [td2/](td2/) | TD 2 (18/11) : `A-quorum/` (vote k-sur-n), `B-consensus/` (faux consensus C09 et C10), `C-routing/` (règle de routage et simulateur) |
+| [td3/](td3/) | TD 3 (11/12) : données du jour, tableau des configurations, décision, analyse, cas modifié, slides. Voir [td3/README.md](td3/README.md) |
+| [reports/](reports/) | Comptes rendus : [td1.md](reports/td1.md), [td2.md](reports/td2.md), [td3.md](reports/td3.md) |
+| [templates/](templates/) | Modèles vierges fournis par le kit |
+| `*-en.md`, `*-en.html`, `*-en.pdf`, `lectures/` à la racine | Copies du pack de cours du 14/10 (énoncés, barème, syllabus). Le site en ligne fait foi |
+
 ## Environnement
 
-- Pack de cours : `2026-10-14-students-1` (14 octobre 2026).
+- Pack de cours : `2026-10-14-students-1` pour le TD 1, `2026-12-10-students-6` (07/12/2026) pour le TD 3. Le site en ligne du cours est la seule version à jour : https://storage.googleapis.com/docs.g.quanticfactory.io/ESILV/next-generation-ai/latest/index.html
 - Python 3.10 ou plus, uniquement la bibliothèque standard, dans un environnement virtuel local (`.venv/`, non versionné).
 - Base : `data/boutique.sqlite`, jamais modifiée. SHA-256 `0077e235adc2ca647b484e3083c98a6d7cae3ef3655ce366a299caf13398fec2`, identique à `data/manifest.json`. Contenu : 5 produits, 59 clients, 397 lignes de commande.
 - Modèles autorisés (`modeles-autorises.json`) : `openai/gpt-oss-120b`, `openai/gpt-oss-20b` et `qwen/qwen3.8-27b` sur Groq, `cohere/north-mini-code:free` et `dots-studio/dots-3-note-preview:free` sur OpenRouter.
@@ -128,6 +139,17 @@ python3 skeleton-multi-llm-en.py --rates --state state-C.jsonl
 python3 skeleton-multi-llm-en.py --rates --state state-D.jsonl
 python3 skeleton-multi-llm-en.py --rates --state state-E.jsonl
 ```
+
+## Rejouer le TD 3
+
+Depuis la racine du dépôt, sans réseau ni clé :
+
+```bash
+python td3/build_table.py                                   # tableau des 6 configurations, prix du jour
+python td3/build_table.py --withdrawn openai/gpt-oss-120b   # cas modifié du jour : 120b retiré
+```
+
+Le détail (fichiers, calcul d'un appel à la main, règles de coût) est dans [td3/README.md](td3/README.md).
 
 ## Où sont les résultats du TD 1
 
