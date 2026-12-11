@@ -25,20 +25,24 @@ python td3/build_table.py --withdrawn openai/gpt-oss-120b
 
 ## 2. The new decision
 
-<!-- Pair B: same use case, same cost of an error and of an abstention as decision.md. -->
+Proposal of pair A, to be validated by pair B. Same use case as [decision.md](decision.md): a revenue figure
+displayed to the customer, cost of an error E = 50 USD, cost of an abstention or of a question sent to the
+reference A = 5 USD.
 
-Use case, cost of an error E and cost of an abstention A: unchanged, see [decision.md](decision.md).
+Total cost per question = cost of the calls per question + (wrong / 20) × E + ((no answer + sent to reference) / 20) × A.
 
-Total cost per question = cost of the calls per question + (wrong / 20) × E + (no answer / 20) × A.
-
-| Configuration | Calls per question (USD) | Wrong | No answer | Total cost per question |
+| Configuration | Calls per question (USD) | Wrong | No answer / to reference | Total cost per question (USD) |
 |---|---|---|---|---|
-| 1. gpt-oss-20b alone | 0.00019753 | 2 of 20 | 0 of 20 | TODO pair B |
-| 2. gpt-oss-120b alone | 0 | 0 of 20 | 20 of 20 | TODO pair B |
-| 6. our TD 2 routing rule | 0.00014831 | 0 of 20 | 4 of 20 | TODO pair B |
-| 5. 2-of-3 quorum of the day | N/A | 0 of 20 | 4 of 20 | N/A (errors and abstentions part: TODO) |
+| 1. gpt-oss-20b alone | 0.00019753 | 2 of 20 | 0 of 20 | **5.00019753** |
+| 2. gpt-oss-120b alone | 0 (20 refused calls) | 0 of 20 | 20 of 20 | **5.00** |
+| 6. our routing rule, no check | 0.00014831 | 0 of 20 | 4 of 20 | **1.00014831** |
+| 5. 2-of-3 quorum of the day | N/A (known subtotal 0.00019753) | 0 of 20 | 4 of 20 | **N/A** (1.00 + calls N/A) |
+| 6b. routing rule + customer check | N/A (known subtotal 0.00041355, 4 refused calls) | 0 of 20 | 10 of 20 to the reference | **N/A** (2.50 + calls N/A) |
 
-Recommended configuration and its check: TODO pair B.
+**Recommended configuration: still line 6b**, with the same check: a 2-of-3 quorum of three distinct families on
+period and products, the deterministic reference recalculation on the age and combined families. When
+gpt-oss-120b is withdrawn, the age-at-a-date questions go to the reference after the refused call, as our
+rule says (wait for the refill, then abstain, then reference).
 
 ## 3. The difference, line by line
 
@@ -51,11 +55,12 @@ Recommended configuration and its check: TODO pair B.
 | 5. 2-of-3 quorum of the day | 20 of the 60 calls become access failures; known usage 40, costed 20 (gpt-oss-20b only, the day model has no price); 20/0/0 becomes 16/0/4 | gpt-oss-20b and the day model must now agree. They disagree on C02 and C11 (gpt-oss-20b wrong, day model right) and on C18 and C19 (day model wrong, gpt-oss-20b right): 4 abstentions. No wrong answer is accepted. |
 | 6. our TD 2 routing rule | 4 of the 20 calls become access failures (C02, C08, C09, C11); cost per question 0.00025083 becomes 0.00014831 USD; 20/0/0 becomes 16/0/4 | Our rule ([regle-routage.md](../td2/C-routing/regle-routage.md)) sends the age-at-a-date questions to gpt-oss-120b, and when it is unavailable says: wait for the refill, then abstain (no other model at 4/4 on this family). A deferral gives no answer today. The other 16 questions still go to gpt-oss-20b. |
 
-**Does the recommendation change?** TODO pair B.
+**Does the recommendation change?** No. Line 6b already sent the 4 age-at-a-date questions (C02, C08, C09, C11)
+to the reference: the withdrawal replaces 4 costed gpt-oss-120b calls by 4 refused calls (cost 0). The errors
+and reference part stays 2.50 USD per question; the known subtotal of the calls goes from 0.00051607 to
+0.00041355 USD per question. The total stays N/A (Dots and Cohere have no price).
 
-**What the withdrawal costs per question for our use case** = total cost per question of the new
-recommendation − total cost per question of the first recommendation = TODO pair B.
-
-Example with the values of Lecture 3 (E = 200 USD, A = 2 USD), if the routing rule stays recommended:
-(0.00014831 + 0 × 200 + 4/20 × 2) − (0.00025083 + 0 + 0) = 0.40014831 − 0.00025083 ≈ **0.40 USD per question**:
-the 4 age-at-a-date questions now need a person.
+**What the withdrawal costs per question for our use case**: on the parts we can measure, about **0 USD**
+(2.50 − 2.50 for errors and references; −0.00010 USD on the known calls). Without the check of line 6b, the cost
+would be visible: line 6 goes from 0.00025083 to 1.00014831 USD per question, **+1.00 USD**, because the 4 age
+questions would need a person.
