@@ -10,7 +10,7 @@ Les documents fournis par le prof (énoncés, consigne, guide, portefeuille, mé
 |---|---|---|
 | Victor Michelon | `Victor-MICHELON` | Création du dépôt ; opérateur B : lot `groq:openai/gpt-oss-20b` (`traces-B.csv`, `state-B.jsonl`) |
 | Bertrand Maigre | `BertrandM78` | Opérateur A : lot `groq:openai/gpt-oss-120b` et [td1/reports/role-A-run.md](td1/reports/role-A-run.md) ; deuxième calcul des références (`scripts/`) ; analyse des échecs (`analyze_failures.py`, `notes/echecs-td1.md`), `model-question-comparison-en.csv` et tableau croisé (`pivot.py`) |
-| Jean-Baptiste Pasteau | - | Références C01 à C20 (`compute_references.py`) ; fusion des traces (`merge_traces.py`) ; résumé des cinq modèles (`fill_summary.py`) ; prompt, README et [reports/td1.md](reports/td1.md) |
+| Jean-Baptiste Pasteau | `JB-PST` | Références C01 à C20 (`compute_references.py`) ; fusion des traces (`merge_traces.py`) ; résumé des cinq modèles (`fill_summary.py`) ; prompt, README et [reports/td1.md](reports/td1.md) |
 | Oscar Dujardin | `OscarDjr` | Opérateur D : lot `groq:qwen/qwen3.8-27b` (`traces-D.csv`, `state-D.jsonl`) ; tableau des membres et nettoyage du dépôt |
 | Cyprien Avnel | `cyp44avenel-droid` | Opérateur C : lot `openrouter:cohere/north-mini-code:free` (`traces-C.csv`, `state-C.jsonl`) |
 | Héloïse Moynot | - | Opératrice E : lot `openrouter:dots-studio/dots-3-note-preview:free` (`traces-E.csv`, `state-E.jsonl`) et premières causes d'échec (`model-question-comparison-E.csv`) |
