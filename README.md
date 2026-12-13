@@ -1,4 +1,4 @@
-# IA générative de confiance - TD ESILV, sous-groupe
+# IA générative de confiance - TD ESILV, DIA 7, sous-groupe 5
 
 Dépôt de notre sous-groupe pour les trois TD du module « Trustworthy generative AI » (ESILV, A4) : TD 1 le 21 octobre, TD 2 le 18 novembre et TD 3 le 11 décembre 2026. Il part du kit `kit-td1` du 14 octobre 2026. La base et les vingt questions sont les mêmes pour tous les sous-groupes.
 
