@@ -30,9 +30,9 @@ Le partage du travail est détaillé dans le compte rendu de chaque TD.
 
 ## Environnement
 
-- Pack de cours : `2026-10-14-students-1` pour le TD 1, `2026-12-10-students-6` (07/12/2026) pour le TD 3. Le site en ligne du cours est la seule version à jour : https://storage.googleapis.com/docs.g.quanticfactory.io/ESILV/next-generation-ai/latest/index.html
+- Pack de cours : `2026-10-14-students-1` pour le TD 1, `2026-12-10-students-6` (07/12/2026) pour le TD 3 (le site affiche depuis `2026-12-11-students-8`, publié après la séance). Le site en ligne du cours est la seule version à jour : https://storage.googleapis.com/docs.g.quanticfactory.io/ESILV/next-generation-ai/latest/index.html
 - Python 3.10 ou plus, uniquement la bibliothèque standard, dans un environnement virtuel local (`.venv/`, non versionné).
-- Base : `data/boutique.sqlite`, jamais modifiée. SHA-256 `0077e235adc2ca647b484e3083c98a6d7cae3ef3655ce366a299caf13398fec2`, identique à `data/manifest.json`. Contenu : 5 produits, 59 clients, 397 lignes de commande.
+- Base : `td1/data/boutique.sqlite`, jamais modifiée. SHA-256 `0077e235adc2ca647b484e3083c98a6d7cae3ef3655ce366a299caf13398fec2`, identique à `td1/data/manifest.json`. Contenu : 5 produits, 59 clients, 397 lignes de commande.
 - Modèles autorisés (`modeles-autorises.json`) : `openai/gpt-oss-120b`, `openai/gpt-oss-20b` et `qwen/qwen3.8-27b` sur Groq, `cohere/north-mini-code:free` et `dots-studio/dots-3-note-preview:free` sur OpenRouter.
 
 ## Les clés API
@@ -160,6 +160,7 @@ Le détail (fichiers, calcul d'un appel à la main, règles de coût) est dans [
 | `reference-td1.csv` | Les 20 requêtes de référence et leur valeur, validées par le prof |
 | `traces-A.csv` ... `traces-E.csv`, `state-A.jsonl` ... `state-E.jsonl` | Traces brutes de chaque opérateur, une ligne par appel |
 | `traces-td1.csv` | Fusion des 100 lignes `real` |
+| `traces-td1.jsonl` | Les mêmes 100 lignes au format JSONL : concaténation de `state-A.jsonl` à `state-E.jsonl`, sans aucune modification (ajoutée le 13/12 pour avoir le fichier sous le nom demandé par la consigne de rendu) |
 | `traces-demo.csv`, `traces-demo.jsonl` | Lignes `simulation` du mode `--demo`, hors de tout score |
 | `model-question-comparison-en.csv` | Une ligne finale par modèle et question, avec l'explication |
 | `pivot-td1.md`, `pivot-td1.html` | Le tableau croisé modèles x questions |

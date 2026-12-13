@@ -123,3 +123,12 @@ The scripts and texts were written with help from Claude / Claude Code. We read 
 - Change the rule: on an HTTP 404, send the question straight to the reference instead of waiting.
 - Find a paid route or a measured price for Cohere and Dots, so that the totals of the quorums and of 6b stop being N/A, before any annual projection.
 - Hand in on Moodle with the repository URL, the full commit hash of the session and the link to this report.
+
+## 9. Corrections after the session (13/12, before the hand-in)
+
+After a last proofreading, one commit fixed the following. No figure of the tables, slides or analysis changed.
+
+- Slide 1: the reading said that every model was right on period and products. Qwen has no value on C13 (SQL rejected by the sandbox), so it now says "right on period; on products the only miss is qwen C13".
+- `actual_spend_evidence` in [configuration-table.csv](../td3/configuration-table.csv) and [modified-case-table.csv](../td3/modified-case-table.csv): the text named every possible reason for a zero spend, including OpenRouter on lines with no OpenRouter route. [build_table.py](../td3/build_table.py) now names only the reasons that apply to each line (OpenRouter `:free` routes, Groq Free plan proof, calls refused with HTTP 404).
+- [td1/traces-td1.jsonl](../td1/traces-td1.jsonl), the file name asked for by the hand-in instructions: the exact concatenation of `state-A.jsonl` to `state-E.jsonl`, unchanged (the same 100 rows as `traces-td1.csv`).
+- README: the path of the database (`td1/data/boutique.sqlite`) and the pack version.

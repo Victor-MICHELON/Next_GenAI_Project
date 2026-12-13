@@ -223,7 +223,7 @@ def build(config, traces, prices, refs, vote, withdrawn):
         "known_subtotal_usd_ex_tax": "" if subtotal is None else ("N/A (no call can be costed)" if subtotal == "none" else fmt(subtotal)),
         "api_equivalent_per_question_usd_ex_tax": fmt(None if total is None else total / len(CASES)),
         "actual_spend_usd_ex_tax": fmt(sum(c["spend"] for c in calls)) if spend_known else "N/A",
-        "actual_spend_evidence": spend_evidence(models, spend_known, sorted({c["model"] for c in calls if c["spend"] is None})),
+        "actual_spend_evidence": spend_evidence(calls, spend_known, sorted({c["model"] for c in calls if c["spend"] is None})),
         **outcome,
         "elapsed_seconds": f"{sum(c['latency'] for c in known):.1f}",
         "price_date": "; ".join(f"{m}: {prices[m]['date']}" for m in priced) or "N/A",
@@ -233,11 +233,20 @@ def build(config, traces, prices, refs, vote, withdrawn):
     }
 
 
-def spend_evidence(models, spend_known, missing):
-    proofs = [GROQ_FREE_PLAN_PROOF[m] for m in models if m in GROQ_FREE_PLAN_PROOF]
-    text = "cost_native of the traces (OpenRouter :free routes = 0); refused calls = 0"
+def spend_evidence(calls, spend_known, missing):
+    """Name only the reasons that apply to the calls of this configuration."""
+    answered = sorted({c["model"] for c in calls if not c["refused"]})
+    refused = sorted({c["model"] for c in calls if c["refused"]})
+    parts = []
+    free = [m for m in answered if m.endswith(":free")]
+    if free:
+        parts.append("cost_native of the traces = 0 on the OpenRouter :free routes (" + ", ".join(free) + ")")
+    proofs = [GROQ_FREE_PLAN_PROOF[m] for m in answered if m in GROQ_FREE_PLAN_PROOF]
     if proofs:
-        text += "; Groq Free plan: " + "; ".join(proofs)
+        parts.append("Groq Free plan: " + "; ".join(proofs))
+    if refused:
+        parts.append("refused calls (HTTP 404, no tokens) cost 0 (" + ", ".join(refused) + ")")
+    text = "; ".join(parts)
     if not spend_known:
         text = ("N/A: cost_native is empty on the Groq lines of " + ", ".join(missing)
                 + " and no dated proof of the Free plan of that account is in the repository")
